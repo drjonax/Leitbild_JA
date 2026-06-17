@@ -20,15 +20,23 @@ export interface ProcessSurfaceListItem {
   readonly lenses: ReadonlyArray<ProcessSurfaceLensOption>
 }
 
+export interface ProcessSurfaceListResult {
+  readonly surfaces: ReadonlyArray<ProcessSurfaceListItem>
+  readonly designLibraries: ReadonlyArray<string>
+  readonly defaultDesignLibraryId: string
+}
+
 export interface ProcessSurfaceSnapshot {
   readonly systemId: string
   readonly surfaceId: string
+  readonly designLibraryId: string
   readonly values: ReadonlyArray<ProcessSurfaceValue>
 }
 
 export interface ProcessSurfaceProjection {
   readonly systemId: string
   readonly surfaceId: string
+  readonly designLibraryId: string
   readonly graphProjection: {
     readonly componentIds: ReadonlyArray<string>
     readonly connectionIds: ReadonlyArray<string>
@@ -127,14 +135,14 @@ const parseCompiledProcessSurface = (value: unknown): CompiledProcessSurface => 
 export const listProcessSurfaces = async (
   controlInstanceId: ControlInstanceId,
   systemId: string,
-): Promise<ReadonlyArray<ProcessSurfaceListItem>> => {
+): Promise<ProcessSurfaceListResult> => {
   const body = await queryControlInstancePack(controlInstanceId, {
     packId: 'process-plant',
     kind: 'process-plant.surfaces.list',
     payload: { systemId },
   })
   const result = requireOkResult(body.response)
-  return assertArray(result.surfaces, 'process surface list result has no surfaces array').map(item => {
+  const surfaces = assertArray(result.surfaces, 'process surface list result has no surfaces array').map(item => {
     const surface = assertObject(item, 'process surface list item is malformed')
     if (typeof surface.id !== 'string' || typeof surface.title !== 'string') throw new Error('process surface list item requires id and title')
     return {
@@ -144,17 +152,24 @@ export const listProcessSurfaces = async (
       lenses: assertArray(surface.lenses, 'process surface list item requires lenses').map(parseLensOption),
     }
   })
+  return {
+    surfaces,
+    designLibraries: assertArray(result.designLibraries, 'process surface list result has no designLibraries').map(item =>
+      assertString(item, 'process surface design library id must be a string')),
+    defaultDesignLibraryId: assertString(result.defaultDesignLibraryId, 'process surface list result has no defaultDesignLibraryId'),
+  }
 }
 
 export const readProcessSurface = async (
   controlInstanceId: ControlInstanceId,
   systemId: string,
   surfaceId: string,
+  designLibraryId?: string,
 ): Promise<CompiledProcessSurface> => {
   const body = await queryControlInstancePack(controlInstanceId, {
     packId: 'process-plant',
     kind: 'process-plant.surface.read',
-    payload: { systemId, surfaceId },
+    payload: { systemId, surfaceId, ...(designLibraryId === undefined ? {} : { designLibraryId }) },
   })
   const result = requireOkResult(body.response)
   return parseCompiledProcessSurface(result.surface)
@@ -164,17 +179,21 @@ export const readProcessSurfaceSnapshot = async (
   controlInstanceId: ControlInstanceId,
   systemId: string,
   surfaceId: string,
+  designLibraryId?: string,
 ): Promise<ProcessSurfaceSnapshot> => {
   const body = await queryControlInstancePack(controlInstanceId, {
     packId: 'process-plant',
     kind: 'process-plant.surface.snapshot',
-    payload: { systemId, surfaceId },
+    payload: { systemId, surfaceId, ...(designLibraryId === undefined ? {} : { designLibraryId }) },
   })
   const result = requireOkResult(body.response)
-  if (typeof result.systemId !== 'string' || typeof result.surfaceId !== 'string') throw new Error('process surface snapshot result requires systemId and surfaceId')
+  if (typeof result.systemId !== 'string' || typeof result.surfaceId !== 'string' || typeof result.designLibraryId !== 'string') {
+    throw new Error('process surface snapshot result requires systemId, surfaceId, and designLibraryId')
+  }
   return {
     systemId: result.systemId,
     surfaceId: result.surfaceId,
+    designLibraryId: result.designLibraryId,
     values: parseSurfaceValues(result.values),
   }
 }
@@ -184,19 +203,23 @@ export const readProcessSurfaceProjection = async (
   systemId: string,
   surfaceId: string,
   lens: ProcessSurfaceGraphLens,
+  designLibraryId?: string,
 ): Promise<ProcessSurfaceProjection> => {
   const body = await queryControlInstancePack(controlInstanceId, {
     packId: 'process-plant',
     kind: 'process-plant.surface.project',
-    payload: { systemId, surfaceId, lens },
+    payload: { systemId, surfaceId, lens, ...(designLibraryId === undefined ? {} : { designLibraryId }) },
   })
   const result = requireOkResult(body.response)
-  if (typeof result.systemId !== 'string' || typeof result.surfaceId !== 'string') throw new Error('process surface projection result requires systemId and surfaceId')
+  if (typeof result.systemId !== 'string' || typeof result.surfaceId !== 'string' || typeof result.designLibraryId !== 'string') {
+    throw new Error('process surface projection result requires systemId, surfaceId, and designLibraryId')
+  }
   const graphProjection = assertObject(result.graphProjection, 'process surface projection result has no graphProjection')
   const surfaceProjection = assertObject(result.surfaceProjection, 'process surface projection result has no surfaceProjection')
   return {
     systemId: result.systemId,
     surfaceId: result.surfaceId,
+    designLibraryId: result.designLibraryId,
     graphProjection: {
       componentIds: assertArray(graphProjection.componentIds, 'process surface graph projection has no componentIds') as ReadonlyArray<string>,
       connectionIds: assertArray(graphProjection.connectionIds, 'process surface graph projection has no connectionIds') as ReadonlyArray<string>,

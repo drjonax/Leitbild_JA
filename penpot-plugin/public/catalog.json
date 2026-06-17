@@ -1,0 +1,2589 @@
+{
+  "generatedAt": "2026-06-17T15:30:58.704Z",
+  "graphRef": "process-plant.pressurized-water-reactor.v1",
+  "specId": "process-plant.pressurized-water-reactor.v1",
+  "semantic": {
+    "componentIds": [
+      "auxFeedwaterHeader",
+      "auxFeedwaterPumpMotor",
+      "auxFeedwaterPumpTurbine",
+      "auxFeedwaterTank",
+      "auxFeedwaterValveA",
+      "auxFeedwaterValveB",
+      "auxFeedwaterValveC",
+      "auxFeedwaterValveD",
+      "chargingPump",
+      "circulatingWaterPump",
+      "condensatePumpA",
+      "condensatePumpB",
+      "condenser",
+      "containment",
+      "coolingWaterDischarge",
+      "core",
+      "dcInverterA",
+      "dcInverterB",
+      "dieselBreakerA",
+      "dieselBreakerB",
+      "dieselGeneratorA",
+      "dieselGeneratorB",
+      "feedwaterControlValveA",
+      "feedwaterControlValveB",
+      "feedwaterControlValveC",
+      "feedwaterControlValveD",
+      "feedwaterHeader",
+      "feedwaterTank",
+      "letdownValve",
+      "mainFeedwaterPumpA",
+      "mainFeedwaterPumpB",
+      "mainSteamHeader",
+      "mainSteamIsolationValveA",
+      "mainSteamIsolationValveB",
+      "mainSteamIsolationValveC",
+      "mainSteamIsolationValveD",
+      "mainSteamSafetyValve",
+      "offsiteBreakerA",
+      "offsiteBreakerB",
+      "offsiteGrid",
+      "plantControlsLoadA",
+      "plantControlsLoadB",
+      "pressurizer",
+      "pressurizerReliefTank",
+      "pressurizerReliefValve",
+      "rcpA",
+      "rcpB",
+      "rcpC",
+      "rcpD",
+      "safetyAccumulatorA",
+      "safetyAccumulatorB",
+      "safetyAccumulatorC",
+      "safetyAccumulatorD",
+      "safetyBusA",
+      "safetyBusB",
+      "sgA",
+      "sgB",
+      "sgC",
+      "sgD",
+      "turbine",
+      "turbineStopValve",
+      "ultimateHeatSink",
+      "unitAuxTransformer",
+      "vessel",
+      "vitalBatteryA",
+      "vitalBatteryB",
+      "volumeControlTank"
+    ],
+    "connectionIds": [
+      "aux-feedwater-header-to-valve-a",
+      "aux-feedwater-header-to-valve-b",
+      "aux-feedwater-header-to-valve-c",
+      "aux-feedwater-header-to-valve-d",
+      "aux-feedwater-tank-to-motor-pump",
+      "aux-feedwater-tank-to-turbine-pump",
+      "aux-feedwater-valve-a-to-sg-a",
+      "aux-feedwater-valve-b-to-sg-b",
+      "aux-feedwater-valve-c-to-sg-c",
+      "aux-feedwater-valve-d-to-sg-d",
+      "battery-a-to-inverter-a",
+      "battery-b-to-inverter-b",
+      "charging-pump-to-cold-leg-a",
+      "circulating-water-pump-to-condenser",
+      "condensate-pump-a-to-feedwater-tank",
+      "condensate-pump-b-to-feedwater-tank",
+      "condenser-to-condensate-pump-a",
+      "condenser-to-condensate-pump-b",
+      "condenser-to-cooling-water-discharge",
+      "core-to-vessel-thermal",
+      "diesel-breaker-a-to-safety-bus-a",
+      "diesel-breaker-b-to-safety-bus-b",
+      "diesel-generator-a-to-breaker-a",
+      "diesel-generator-b-to-breaker-b",
+      "feedwater-control-valve-a-to-sg-a",
+      "feedwater-control-valve-b-to-sg-b",
+      "feedwater-control-valve-c-to-sg-c",
+      "feedwater-control-valve-d-to-sg-d",
+      "feedwater-header-to-control-valve-a",
+      "feedwater-header-to-control-valve-b",
+      "feedwater-header-to-control-valve-c",
+      "feedwater-header-to-control-valve-d",
+      "feedwater-tank-to-main-feedwater-pump-a",
+      "feedwater-tank-to-main-feedwater-pump-b",
+      "inverter-a-to-controls-load-a",
+      "inverter-b-to-controls-load-b",
+      "letdown-to-vct",
+      "main-feedwater-pump-a-to-header",
+      "main-feedwater-pump-b-to-header",
+      "main-steam-header-to-safety-valve",
+      "main-steam-header-to-turbine-stop-valve",
+      "main-steam-safety-valve-to-containment",
+      "motor-afw-pump-to-header",
+      "msiv-a-to-main-steam-header",
+      "msiv-b-to-main-steam-header",
+      "msiv-c-to-main-steam-header",
+      "msiv-d-to-main-steam-header",
+      "offsite-breaker-a-to-safety-bus-a",
+      "offsite-breaker-b-to-safety-bus-b",
+      "offsite-grid-to-unit-aux-transformer",
+      "pressurizer-relief-to-tank",
+      "pressurizer-surge-line",
+      "rcp-a-to-core",
+      "rcp-b-to-core",
+      "rcp-c-to-core",
+      "rcp-d-to-core",
+      "rcs-cold-leg-a",
+      "rcs-cold-leg-b",
+      "rcs-cold-leg-c",
+      "rcs-cold-leg-d",
+      "rcs-hot-leg-a",
+      "rcs-hot-leg-b",
+      "rcs-hot-leg-c",
+      "rcs-hot-leg-d",
+      "safety-accumulator-a-to-cold-leg-a",
+      "safety-accumulator-b-to-cold-leg-b",
+      "safety-accumulator-c-to-cold-leg-c",
+      "safety-accumulator-d-to-cold-leg-d",
+      "safety-bus-a-to-auxFeedwaterPumpMotor",
+      "safety-bus-a-to-chargingPump",
+      "safety-bus-a-to-circulatingWaterPump",
+      "safety-bus-a-to-condensatePumpA",
+      "safety-bus-a-to-mainFeedwaterPumpA",
+      "safety-bus-a-to-pressurizer-heater",
+      "safety-bus-a-to-rcpA",
+      "safety-bus-a-to-rcpC",
+      "safety-bus-b-to-auxFeedwaterPumpTurbine",
+      "safety-bus-b-to-condensatePumpB",
+      "safety-bus-b-to-mainFeedwaterPumpB",
+      "safety-bus-b-to-rcpB",
+      "safety-bus-b-to-rcpD",
+      "sg-a-steam-to-msiv-a",
+      "sg-b-steam-to-msiv-b",
+      "sg-c-steam-to-msiv-c",
+      "sg-d-steam-to-msiv-d",
+      "turbine-afw-pump-to-header",
+      "turbine-exhaust-to-condenser",
+      "turbine-generator-to-unit-aux-transformer",
+      "turbine-stop-valve-to-turbine",
+      "ultimate-heat-sink-to-circulating-water-pump",
+      "unit-aux-transformer-to-offsite-breaker-a",
+      "unit-aux-transformer-to-offsite-breaker-b",
+      "vct-to-charging-pump",
+      "vessel-release-to-containment"
+    ],
+    "variablePaths": [
+      "aux-feedwater-header-to-valve-a.flowKgPerS",
+      "aux-feedwater-header-to-valve-a.temperatureC",
+      "aux-feedwater-header-to-valve-b.flowKgPerS",
+      "aux-feedwater-header-to-valve-b.temperatureC",
+      "aux-feedwater-header-to-valve-c.flowKgPerS",
+      "aux-feedwater-header-to-valve-c.temperatureC",
+      "aux-feedwater-header-to-valve-d.flowKgPerS",
+      "aux-feedwater-header-to-valve-d.temperatureC",
+      "aux-feedwater-tank-to-motor-pump.flowKgPerS",
+      "aux-feedwater-tank-to-motor-pump.temperatureC",
+      "aux-feedwater-tank-to-turbine-pump.flowKgPerS",
+      "aux-feedwater-tank-to-turbine-pump.temperatureC",
+      "aux-feedwater-valve-a-to-sg-a.flowKgPerS",
+      "aux-feedwater-valve-a-to-sg-a.temperatureC",
+      "aux-feedwater-valve-b-to-sg-b.flowKgPerS",
+      "aux-feedwater-valve-b-to-sg-b.temperatureC",
+      "aux-feedwater-valve-c-to-sg-c.flowKgPerS",
+      "aux-feedwater-valve-c-to-sg-c.temperatureC",
+      "aux-feedwater-valve-d-to-sg-d.flowKgPerS",
+      "aux-feedwater-valve-d-to-sg-d.temperatureC",
+      "auxFeedwaterHeader.flowBalanceResidualKgPerS",
+      "auxFeedwaterHeader.inletFlowKgPerS",
+      "auxFeedwaterHeader.inventoryKg",
+      "auxFeedwaterHeader.mixedPressureMPa",
+      "auxFeedwaterHeader.mixedTemperatureC",
+      "auxFeedwaterHeader.outletFlowKgPerS",
+      "auxFeedwaterHeader.pressureNodeMPa",
+      "auxFeedwaterHeader.unmetDemandKgPerS",
+      "auxFeedwaterPumpMotor.developedHeadPa",
+      "auxFeedwaterPumpMotor.flowKgPerS",
+      "auxFeedwaterPumpMotor.loopFlowKgPerS",
+      "auxFeedwaterPumpMotor.loopFlowTargetKgPerS",
+      "auxFeedwaterPumpMotor.running",
+      "auxFeedwaterPumpMotor.speedFraction",
+      "auxFeedwaterPumpTurbine.developedHeadPa",
+      "auxFeedwaterPumpTurbine.flowKgPerS",
+      "auxFeedwaterPumpTurbine.loopFlowKgPerS",
+      "auxFeedwaterPumpTurbine.loopFlowTargetKgPerS",
+      "auxFeedwaterPumpTurbine.running",
+      "auxFeedwaterPumpTurbine.speedFraction",
+      "auxFeedwaterTank.availableOutletFlowKgPerS",
+      "auxFeedwaterTank.inventoryKg",
+      "auxFeedwaterTank.levelPercent",
+      "auxFeedwaterTank.makeupFlowKgPerS",
+      "auxFeedwaterTank.soluteConcentrationPpm",
+      "auxFeedwaterTank.temperatureC",
+      "auxFeedwaterValveA.autoOpenActive",
+      "auxFeedwaterValveA.availablePressureDropMPa",
+      "auxFeedwaterValveA.capacityLimitedFlowKgPerS",
+      "auxFeedwaterValveA.demandPositionFraction",
+      "auxFeedwaterValveA.effectivePositionFraction",
+      "auxFeedwaterValveA.flowBalanceResidualKgPerS",
+      "auxFeedwaterValveA.inletFlowKgPerS",
+      "auxFeedwaterValveA.leakageFlowKgPerS",
+      "auxFeedwaterValveA.outletFlowKgPerS",
+      "auxFeedwaterValveA.positionFraction",
+      "auxFeedwaterValveA.reverseFlowKgPerS",
+      "auxFeedwaterValveB.autoOpenActive",
+      "auxFeedwaterValveB.availablePressureDropMPa",
+      "auxFeedwaterValveB.capacityLimitedFlowKgPerS",
+      "auxFeedwaterValveB.demandPositionFraction",
+      "auxFeedwaterValveB.effectivePositionFraction",
+      "auxFeedwaterValveB.flowBalanceResidualKgPerS",
+      "auxFeedwaterValveB.inletFlowKgPerS",
+      "auxFeedwaterValveB.leakageFlowKgPerS",
+      "auxFeedwaterValveB.outletFlowKgPerS",
+      "auxFeedwaterValveB.positionFraction",
+      "auxFeedwaterValveB.reverseFlowKgPerS",
+      "auxFeedwaterValveC.autoOpenActive",
+      "auxFeedwaterValveC.availablePressureDropMPa",
+      "auxFeedwaterValveC.capacityLimitedFlowKgPerS",
+      "auxFeedwaterValveC.demandPositionFraction",
+      "auxFeedwaterValveC.effectivePositionFraction",
+      "auxFeedwaterValveC.flowBalanceResidualKgPerS",
+      "auxFeedwaterValveC.inletFlowKgPerS",
+      "auxFeedwaterValveC.leakageFlowKgPerS",
+      "auxFeedwaterValveC.outletFlowKgPerS",
+      "auxFeedwaterValveC.positionFraction",
+      "auxFeedwaterValveC.reverseFlowKgPerS",
+      "auxFeedwaterValveD.autoOpenActive",
+      "auxFeedwaterValveD.availablePressureDropMPa",
+      "auxFeedwaterValveD.capacityLimitedFlowKgPerS",
+      "auxFeedwaterValveD.demandPositionFraction",
+      "auxFeedwaterValveD.effectivePositionFraction",
+      "auxFeedwaterValveD.flowBalanceResidualKgPerS",
+      "auxFeedwaterValveD.inletFlowKgPerS",
+      "auxFeedwaterValveD.leakageFlowKgPerS",
+      "auxFeedwaterValveD.outletFlowKgPerS",
+      "auxFeedwaterValveD.positionFraction",
+      "auxFeedwaterValveD.reverseFlowKgPerS",
+      "charging-pump-to-cold-leg-a.flowKgPerS",
+      "charging-pump-to-cold-leg-a.soluteConcentrationPpm",
+      "charging-pump-to-cold-leg-a.temperatureC",
+      "chargingPump.developedHeadPa",
+      "chargingPump.flowKgPerS",
+      "chargingPump.loopFlowKgPerS",
+      "chargingPump.loopFlowTargetKgPerS",
+      "chargingPump.running",
+      "chargingPump.speedFraction",
+      "circulating-water-pump-to-condenser.flowKgPerS",
+      "circulating-water-pump-to-condenser.pressureMPa",
+      "circulating-water-pump-to-condenser.temperatureC",
+      "circulatingWaterPump.developedHeadPa",
+      "circulatingWaterPump.flowKgPerS",
+      "circulatingWaterPump.loopFlowKgPerS",
+      "circulatingWaterPump.loopFlowTargetKgPerS",
+      "circulatingWaterPump.running",
+      "circulatingWaterPump.speedFraction",
+      "condensate-pump-a-to-feedwater-tank.flowKgPerS",
+      "condensate-pump-a-to-feedwater-tank.temperatureC",
+      "condensate-pump-b-to-feedwater-tank.flowKgPerS",
+      "condensate-pump-b-to-feedwater-tank.temperatureC",
+      "condensatePumpA.developedHeadPa",
+      "condensatePumpA.flowKgPerS",
+      "condensatePumpA.loopFlowKgPerS",
+      "condensatePumpA.loopFlowTargetKgPerS",
+      "condensatePumpA.running",
+      "condensatePumpA.speedFraction",
+      "condensatePumpB.developedHeadPa",
+      "condensatePumpB.flowKgPerS",
+      "condensatePumpB.loopFlowKgPerS",
+      "condensatePumpB.loopFlowTargetKgPerS",
+      "condensatePumpB.running",
+      "condensatePumpB.speedFraction",
+      "condenser-to-condensate-pump-a.flowKgPerS",
+      "condenser-to-condensate-pump-a.temperatureC",
+      "condenser-to-condensate-pump-b.flowKgPerS",
+      "condenser-to-condensate-pump-b.temperatureC",
+      "condenser-to-cooling-water-discharge.flowKgPerS",
+      "condenser-to-cooling-water-discharge.pressureMPa",
+      "condenser-to-cooling-water-discharge.temperatureC",
+      "condenser.availableCondensateOutletFlowKgPerS",
+      "condenser.backPressurePa",
+      "condenser.condensateInventoryKg",
+      "condenser.condensateLevelPercent",
+      "condenser.condensateProductionKgPerS",
+      "condenser.condensateTemperatureC",
+      "condenser.coolingWaterAvailabilityFraction",
+      "condenser.coolingWaterFlowKgPerS",
+      "condenser.coolingWaterHeatCapacityMw",
+      "condenser.coolingWaterInletTemperatureC",
+      "condenser.coolingWaterOutletTemperatureC",
+      "condenser.heatRejectedMw",
+      "condenser.steamFlowKgPerS",
+      "containment.airMassKg",
+      "containment.atmosphereMassKg",
+      "containment.contaminationInventory",
+      "containment.heatRemovalMw",
+      "containment.humidityFraction",
+      "containment.incomingMassKgPerS",
+      "containment.pressureMPa",
+      "containment.radiationSourceTermMSvPerH",
+      "containment.releaseFlowKgPerS",
+      "containment.sprayFlowKgPerS",
+      "containment.steamMassKg",
+      "containment.sumpInventoryKg",
+      "containment.sumpOutflowKgPerS",
+      "containment.temperatureC",
+      "coolingWaterDischarge.availableOutletFlowKgPerS",
+      "coolingWaterDischarge.inventoryKg",
+      "coolingWaterDischarge.levelPercent",
+      "coolingWaterDischarge.makeupFlowKgPerS",
+      "coolingWaterDischarge.soluteConcentrationPpm",
+      "coolingWaterDischarge.temperatureC",
+      "core.boronFeedbackPcm",
+      "core.coolantInletTemperatureC",
+      "core.coolantOutletTemperatureC",
+      "core.coreCoolingAvailabilityFraction",
+      "core.coreHeatRemovalDeficitMw",
+      "core.decayHeatMw",
+      "core.effectiveReactivityPcm",
+      "core.fissionPowerMw",
+      "core.fuelHeatupRateCPerS",
+      "core.fuelLowerTemperatureC",
+      "core.fuelMidTemperatureC",
+      "core.fuelStoredEnergyMj",
+      "core.fuelTemperatureC",
+      "core.fuelUpperTemperatureC",
+      "core.heatToCoolantMw",
+      "core.powerMw",
+      "core.promptReactivityPcm",
+      "core.reactivityPcm",
+      "core.rodInsertionFraction",
+      "core.temperatureFeedbackPcm",
+      "core.totalThermalPowerMw",
+      "dcInverterA.availablePowerMw",
+      "dcInverterA.energized",
+      "dcInverterA.voltageFraction",
+      "dcInverterB.availablePowerMw",
+      "dcInverterB.energized",
+      "dcInverterB.voltageFraction",
+      "dieselBreakerA.availablePowerMw",
+      "dieselBreakerA.closed",
+      "dieselBreakerA.energized",
+      "dieselBreakerA.tripped",
+      "dieselBreakerA.voltageFraction",
+      "dieselBreakerB.availablePowerMw",
+      "dieselBreakerB.closed",
+      "dieselBreakerB.energized",
+      "dieselBreakerB.tripped",
+      "dieselBreakerB.voltageFraction",
+      "dieselGeneratorA.available",
+      "dieselGeneratorA.availablePowerMw",
+      "dieselGeneratorA.energized",
+      "dieselGeneratorA.running",
+      "dieselGeneratorA.startCommand",
+      "dieselGeneratorA.startElapsedS",
+      "dieselGeneratorA.voltageFraction",
+      "dieselGeneratorB.available",
+      "dieselGeneratorB.availablePowerMw",
+      "dieselGeneratorB.energized",
+      "dieselGeneratorB.running",
+      "dieselGeneratorB.startCommand",
+      "dieselGeneratorB.startElapsedS",
+      "dieselGeneratorB.voltageFraction",
+      "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+      "feedwater-control-valve-a-to-sg-a.temperatureC",
+      "feedwater-control-valve-b-to-sg-b.flowKgPerS",
+      "feedwater-control-valve-b-to-sg-b.temperatureC",
+      "feedwater-control-valve-c-to-sg-c.flowKgPerS",
+      "feedwater-control-valve-c-to-sg-c.temperatureC",
+      "feedwater-control-valve-d-to-sg-d.flowKgPerS",
+      "feedwater-control-valve-d-to-sg-d.temperatureC",
+      "feedwater-header-to-control-valve-a.flowKgPerS",
+      "feedwater-header-to-control-valve-a.temperatureC",
+      "feedwater-header-to-control-valve-b.flowKgPerS",
+      "feedwater-header-to-control-valve-b.temperatureC",
+      "feedwater-header-to-control-valve-c.flowKgPerS",
+      "feedwater-header-to-control-valve-c.temperatureC",
+      "feedwater-header-to-control-valve-d.flowKgPerS",
+      "feedwater-header-to-control-valve-d.temperatureC",
+      "feedwater-tank-to-main-feedwater-pump-a.flowKgPerS",
+      "feedwater-tank-to-main-feedwater-pump-a.temperatureC",
+      "feedwater-tank-to-main-feedwater-pump-b.flowKgPerS",
+      "feedwater-tank-to-main-feedwater-pump-b.temperatureC",
+      "feedwaterControlValveA.autoOpenActive",
+      "feedwaterControlValveA.availablePressureDropMPa",
+      "feedwaterControlValveA.capacityLimitedFlowKgPerS",
+      "feedwaterControlValveA.demandPositionFraction",
+      "feedwaterControlValveA.effectivePositionFraction",
+      "feedwaterControlValveA.flowBalanceResidualKgPerS",
+      "feedwaterControlValveA.inletFlowKgPerS",
+      "feedwaterControlValveA.leakageFlowKgPerS",
+      "feedwaterControlValveA.outletFlowKgPerS",
+      "feedwaterControlValveA.positionFraction",
+      "feedwaterControlValveA.reverseFlowKgPerS",
+      "feedwaterControlValveB.autoOpenActive",
+      "feedwaterControlValveB.availablePressureDropMPa",
+      "feedwaterControlValveB.capacityLimitedFlowKgPerS",
+      "feedwaterControlValveB.demandPositionFraction",
+      "feedwaterControlValveB.effectivePositionFraction",
+      "feedwaterControlValveB.flowBalanceResidualKgPerS",
+      "feedwaterControlValveB.inletFlowKgPerS",
+      "feedwaterControlValveB.leakageFlowKgPerS",
+      "feedwaterControlValveB.outletFlowKgPerS",
+      "feedwaterControlValveB.positionFraction",
+      "feedwaterControlValveB.reverseFlowKgPerS",
+      "feedwaterControlValveC.autoOpenActive",
+      "feedwaterControlValveC.availablePressureDropMPa",
+      "feedwaterControlValveC.capacityLimitedFlowKgPerS",
+      "feedwaterControlValveC.demandPositionFraction",
+      "feedwaterControlValveC.effectivePositionFraction",
+      "feedwaterControlValveC.flowBalanceResidualKgPerS",
+      "feedwaterControlValveC.inletFlowKgPerS",
+      "feedwaterControlValveC.leakageFlowKgPerS",
+      "feedwaterControlValveC.outletFlowKgPerS",
+      "feedwaterControlValveC.positionFraction",
+      "feedwaterControlValveC.reverseFlowKgPerS",
+      "feedwaterControlValveD.autoOpenActive",
+      "feedwaterControlValveD.availablePressureDropMPa",
+      "feedwaterControlValveD.capacityLimitedFlowKgPerS",
+      "feedwaterControlValveD.demandPositionFraction",
+      "feedwaterControlValveD.effectivePositionFraction",
+      "feedwaterControlValveD.flowBalanceResidualKgPerS",
+      "feedwaterControlValveD.inletFlowKgPerS",
+      "feedwaterControlValveD.leakageFlowKgPerS",
+      "feedwaterControlValveD.outletFlowKgPerS",
+      "feedwaterControlValveD.positionFraction",
+      "feedwaterControlValveD.reverseFlowKgPerS",
+      "feedwaterHeader.flowBalanceResidualKgPerS",
+      "feedwaterHeader.inletFlowKgPerS",
+      "feedwaterHeader.inventoryKg",
+      "feedwaterHeader.mixedPressureMPa",
+      "feedwaterHeader.mixedTemperatureC",
+      "feedwaterHeader.outletFlowKgPerS",
+      "feedwaterHeader.pressureNodeMPa",
+      "feedwaterHeader.unmetDemandKgPerS",
+      "feedwaterTank.availableOutletFlowKgPerS",
+      "feedwaterTank.inventoryKg",
+      "feedwaterTank.levelPercent",
+      "feedwaterTank.makeupFlowKgPerS",
+      "feedwaterTank.soluteConcentrationPpm",
+      "feedwaterTank.temperatureC",
+      "letdown-to-vct.flowKgPerS",
+      "letdown-to-vct.soluteConcentrationPpm",
+      "letdown-to-vct.temperatureC",
+      "letdownValve.autoOpenActive",
+      "letdownValve.availablePressureDropMPa",
+      "letdownValve.capacityLimitedFlowKgPerS",
+      "letdownValve.demandPositionFraction",
+      "letdownValve.effectivePositionFraction",
+      "letdownValve.flowBalanceResidualKgPerS",
+      "letdownValve.inletFlowKgPerS",
+      "letdownValve.leakageFlowKgPerS",
+      "letdownValve.outletFlowKgPerS",
+      "letdownValve.positionFraction",
+      "letdownValve.reverseFlowKgPerS",
+      "main-feedwater-pump-a-to-header.flowKgPerS",
+      "main-feedwater-pump-a-to-header.temperatureC",
+      "main-feedwater-pump-b-to-header.flowKgPerS",
+      "main-feedwater-pump-b-to-header.temperatureC",
+      "main-steam-header-to-safety-valve.enthalpyKJPerKg",
+      "main-steam-header-to-safety-valve.flowKgPerS",
+      "main-steam-header-to-safety-valve.pressureMPa",
+      "main-steam-header-to-safety-valve.qualityFraction",
+      "main-steam-header-to-safety-valve.radiationMSvPerH",
+      "main-steam-header-to-safety-valve.temperatureC",
+      "main-steam-header-to-safety-valve.voidFraction",
+      "main-steam-header-to-turbine-stop-valve.flowKgPerS",
+      "main-steam-header-to-turbine-stop-valve.pressureMPa",
+      "main-steam-header-to-turbine-stop-valve.temperatureC",
+      "main-steam-safety-valve-to-containment.enthalpyKJPerKg",
+      "main-steam-safety-valve-to-containment.flowKgPerS",
+      "main-steam-safety-valve-to-containment.pressureMPa",
+      "main-steam-safety-valve-to-containment.qualityFraction",
+      "main-steam-safety-valve-to-containment.radiationMSvPerH",
+      "main-steam-safety-valve-to-containment.temperatureC",
+      "main-steam-safety-valve-to-containment.voidFraction",
+      "mainFeedwaterPumpA.developedHeadPa",
+      "mainFeedwaterPumpA.flowKgPerS",
+      "mainFeedwaterPumpA.loopFlowKgPerS",
+      "mainFeedwaterPumpA.loopFlowTargetKgPerS",
+      "mainFeedwaterPumpA.running",
+      "mainFeedwaterPumpA.speedFraction",
+      "mainFeedwaterPumpB.developedHeadPa",
+      "mainFeedwaterPumpB.flowKgPerS",
+      "mainFeedwaterPumpB.loopFlowKgPerS",
+      "mainFeedwaterPumpB.loopFlowTargetKgPerS",
+      "mainFeedwaterPumpB.running",
+      "mainFeedwaterPumpB.speedFraction",
+      "mainSteamHeader.flowBalanceResidualKgPerS",
+      "mainSteamHeader.inletFlowKgPerS",
+      "mainSteamHeader.inventoryKg",
+      "mainSteamHeader.mixedPressureMPa",
+      "mainSteamHeader.mixedTemperatureC",
+      "mainSteamHeader.outletFlowKgPerS",
+      "mainSteamHeader.pressureNodeMPa",
+      "mainSteamHeader.unmetDemandKgPerS",
+      "mainSteamIsolationValveA.autoOpenActive",
+      "mainSteamIsolationValveA.availablePressureDropMPa",
+      "mainSteamIsolationValveA.capacityLimitedFlowKgPerS",
+      "mainSteamIsolationValveA.demandPositionFraction",
+      "mainSteamIsolationValveA.effectivePositionFraction",
+      "mainSteamIsolationValveA.flowBalanceResidualKgPerS",
+      "mainSteamIsolationValveA.inletFlowKgPerS",
+      "mainSteamIsolationValveA.leakageFlowKgPerS",
+      "mainSteamIsolationValveA.outletFlowKgPerS",
+      "mainSteamIsolationValveA.positionFraction",
+      "mainSteamIsolationValveA.reverseFlowKgPerS",
+      "mainSteamIsolationValveB.autoOpenActive",
+      "mainSteamIsolationValveB.availablePressureDropMPa",
+      "mainSteamIsolationValveB.capacityLimitedFlowKgPerS",
+      "mainSteamIsolationValveB.demandPositionFraction",
+      "mainSteamIsolationValveB.effectivePositionFraction",
+      "mainSteamIsolationValveB.flowBalanceResidualKgPerS",
+      "mainSteamIsolationValveB.inletFlowKgPerS",
+      "mainSteamIsolationValveB.leakageFlowKgPerS",
+      "mainSteamIsolationValveB.outletFlowKgPerS",
+      "mainSteamIsolationValveB.positionFraction",
+      "mainSteamIsolationValveB.reverseFlowKgPerS",
+      "mainSteamIsolationValveC.autoOpenActive",
+      "mainSteamIsolationValveC.availablePressureDropMPa",
+      "mainSteamIsolationValveC.capacityLimitedFlowKgPerS",
+      "mainSteamIsolationValveC.demandPositionFraction",
+      "mainSteamIsolationValveC.effectivePositionFraction",
+      "mainSteamIsolationValveC.flowBalanceResidualKgPerS",
+      "mainSteamIsolationValveC.inletFlowKgPerS",
+      "mainSteamIsolationValveC.leakageFlowKgPerS",
+      "mainSteamIsolationValveC.outletFlowKgPerS",
+      "mainSteamIsolationValveC.positionFraction",
+      "mainSteamIsolationValveC.reverseFlowKgPerS",
+      "mainSteamIsolationValveD.autoOpenActive",
+      "mainSteamIsolationValveD.availablePressureDropMPa",
+      "mainSteamIsolationValveD.capacityLimitedFlowKgPerS",
+      "mainSteamIsolationValveD.demandPositionFraction",
+      "mainSteamIsolationValveD.effectivePositionFraction",
+      "mainSteamIsolationValveD.flowBalanceResidualKgPerS",
+      "mainSteamIsolationValveD.inletFlowKgPerS",
+      "mainSteamIsolationValveD.leakageFlowKgPerS",
+      "mainSteamIsolationValveD.outletFlowKgPerS",
+      "mainSteamIsolationValveD.positionFraction",
+      "mainSteamIsolationValveD.reverseFlowKgPerS",
+      "mainSteamSafetyValve.autoOpenActive",
+      "mainSteamSafetyValve.availablePressureDropMPa",
+      "mainSteamSafetyValve.capacityLimitedFlowKgPerS",
+      "mainSteamSafetyValve.demandPositionFraction",
+      "mainSteamSafetyValve.effectivePositionFraction",
+      "mainSteamSafetyValve.flowBalanceResidualKgPerS",
+      "mainSteamSafetyValve.inletFlowKgPerS",
+      "mainSteamSafetyValve.leakageFlowKgPerS",
+      "mainSteamSafetyValve.outletFlowKgPerS",
+      "mainSteamSafetyValve.positionFraction",
+      "mainSteamSafetyValve.reverseFlowKgPerS",
+      "motor-afw-pump-to-header.flowKgPerS",
+      "motor-afw-pump-to-header.temperatureC",
+      "msiv-a-to-main-steam-header.flowKgPerS",
+      "msiv-a-to-main-steam-header.pressureMPa",
+      "msiv-a-to-main-steam-header.temperatureC",
+      "msiv-b-to-main-steam-header.flowKgPerS",
+      "msiv-b-to-main-steam-header.pressureMPa",
+      "msiv-b-to-main-steam-header.temperatureC",
+      "msiv-c-to-main-steam-header.flowKgPerS",
+      "msiv-c-to-main-steam-header.pressureMPa",
+      "msiv-c-to-main-steam-header.temperatureC",
+      "msiv-d-to-main-steam-header.flowKgPerS",
+      "msiv-d-to-main-steam-header.pressureMPa",
+      "msiv-d-to-main-steam-header.temperatureC",
+      "offsiteBreakerA.availablePowerMw",
+      "offsiteBreakerA.closed",
+      "offsiteBreakerA.energized",
+      "offsiteBreakerA.tripped",
+      "offsiteBreakerA.voltageFraction",
+      "offsiteBreakerB.availablePowerMw",
+      "offsiteBreakerB.closed",
+      "offsiteBreakerB.energized",
+      "offsiteBreakerB.tripped",
+      "offsiteBreakerB.voltageFraction",
+      "offsiteGrid.available",
+      "offsiteGrid.availablePowerMw",
+      "offsiteGrid.energized",
+      "offsiteGrid.voltageFraction",
+      "plantControlsLoadA.demandMw",
+      "plantControlsLoadA.energized",
+      "plantControlsLoadA.servedFraction",
+      "plantControlsLoadA.servedMw",
+      "plantControlsLoadB.demandMw",
+      "plantControlsLoadB.energized",
+      "plantControlsLoadB.servedFraction",
+      "plantControlsLoadB.servedMw",
+      "pressurizer-relief-to-tank.flowKgPerS",
+      "pressurizer-relief-to-tank.temperatureC",
+      "pressurizer-surge-line.flowKgPerS",
+      "pressurizer-surge-line.leak.areaFraction",
+      "pressurizer-surge-line.leakFlowKgPerS",
+      "pressurizer-surge-line.pressureDropMPa",
+      "pressurizer-surge-line.pressureMPa",
+      "pressurizer-surge-line.temperatureC",
+      "pressurizer.heaterPowerMw",
+      "pressurizer.levelPercent",
+      "pressurizer.pressureMPa",
+      "pressurizer.pressureTargetMPa",
+      "pressurizer.reliefFlowKgPerS",
+      "pressurizer.reliefValvePositionFraction",
+      "pressurizer.sprayFlowKgPerS",
+      "pressurizer.steamMassBalanceResidualKg",
+      "pressurizer.steamMassFlowKgPerS",
+      "pressurizer.steamMassKg",
+      "pressurizer.steamPressureMPa",
+      "pressurizer.steamTemperatureC",
+      "pressurizer.steamVolumeM3",
+      "pressurizer.waterInventoryBalanceResidualKg",
+      "pressurizer.waterInventoryKg",
+      "pressurizer.waterTemperatureC",
+      "pressurizerReliefTank.availableOutletFlowKgPerS",
+      "pressurizerReliefTank.inventoryKg",
+      "pressurizerReliefTank.levelPercent",
+      "pressurizerReliefTank.makeupFlowKgPerS",
+      "pressurizerReliefTank.soluteConcentrationPpm",
+      "pressurizerReliefTank.temperatureC",
+      "pressurizerReliefValve.autoOpenActive",
+      "pressurizerReliefValve.availablePressureDropMPa",
+      "pressurizerReliefValve.capacityLimitedFlowKgPerS",
+      "pressurizerReliefValve.demandPositionFraction",
+      "pressurizerReliefValve.effectivePositionFraction",
+      "pressurizerReliefValve.flowBalanceResidualKgPerS",
+      "pressurizerReliefValve.inletFlowKgPerS",
+      "pressurizerReliefValve.leakageFlowKgPerS",
+      "pressurizerReliefValve.outletFlowKgPerS",
+      "pressurizerReliefValve.positionFraction",
+      "pressurizerReliefValve.reverseFlowKgPerS",
+      "rcp-a-to-core.flowKgPerS",
+      "rcp-a-to-core.leak.areaFraction",
+      "rcp-a-to-core.leakFlowKgPerS",
+      "rcp-a-to-core.pressureDropMPa",
+      "rcp-a-to-core.pressureMPa",
+      "rcp-a-to-core.temperatureC",
+      "rcp-b-to-core.flowKgPerS",
+      "rcp-b-to-core.leak.areaFraction",
+      "rcp-b-to-core.leakFlowKgPerS",
+      "rcp-b-to-core.pressureDropMPa",
+      "rcp-b-to-core.pressureMPa",
+      "rcp-b-to-core.temperatureC",
+      "rcp-c-to-core.flowKgPerS",
+      "rcp-c-to-core.leak.areaFraction",
+      "rcp-c-to-core.leakFlowKgPerS",
+      "rcp-c-to-core.pressureDropMPa",
+      "rcp-c-to-core.pressureMPa",
+      "rcp-c-to-core.temperatureC",
+      "rcp-d-to-core.flowKgPerS",
+      "rcp-d-to-core.leak.areaFraction",
+      "rcp-d-to-core.leakFlowKgPerS",
+      "rcp-d-to-core.pressureDropMPa",
+      "rcp-d-to-core.pressureMPa",
+      "rcp-d-to-core.temperatureC",
+      "rcpA.developedHeadPa",
+      "rcpA.flowKgPerS",
+      "rcpA.loopFlowKgPerS",
+      "rcpA.loopFlowTargetKgPerS",
+      "rcpA.running",
+      "rcpA.speedFraction",
+      "rcpB.developedHeadPa",
+      "rcpB.flowKgPerS",
+      "rcpB.loopFlowKgPerS",
+      "rcpB.loopFlowTargetKgPerS",
+      "rcpB.running",
+      "rcpB.speedFraction",
+      "rcpC.developedHeadPa",
+      "rcpC.flowKgPerS",
+      "rcpC.loopFlowKgPerS",
+      "rcpC.loopFlowTargetKgPerS",
+      "rcpC.running",
+      "rcpC.speedFraction",
+      "rcpD.developedHeadPa",
+      "rcpD.flowKgPerS",
+      "rcpD.loopFlowKgPerS",
+      "rcpD.loopFlowTargetKgPerS",
+      "rcpD.running",
+      "rcpD.speedFraction",
+      "rcs-cold-leg-a.flowKgPerS",
+      "rcs-cold-leg-a.leak.areaFraction",
+      "rcs-cold-leg-a.leakFlowKgPerS",
+      "rcs-cold-leg-a.pressureDropMPa",
+      "rcs-cold-leg-a.pressureMPa",
+      "rcs-cold-leg-a.temperatureC",
+      "rcs-cold-leg-b.flowKgPerS",
+      "rcs-cold-leg-b.leak.areaFraction",
+      "rcs-cold-leg-b.leakFlowKgPerS",
+      "rcs-cold-leg-b.pressureDropMPa",
+      "rcs-cold-leg-b.pressureMPa",
+      "rcs-cold-leg-b.temperatureC",
+      "rcs-cold-leg-c.flowKgPerS",
+      "rcs-cold-leg-c.leak.areaFraction",
+      "rcs-cold-leg-c.leakFlowKgPerS",
+      "rcs-cold-leg-c.pressureDropMPa",
+      "rcs-cold-leg-c.pressureMPa",
+      "rcs-cold-leg-c.temperatureC",
+      "rcs-cold-leg-d.flowKgPerS",
+      "rcs-cold-leg-d.leak.areaFraction",
+      "rcs-cold-leg-d.leakFlowKgPerS",
+      "rcs-cold-leg-d.pressureDropMPa",
+      "rcs-cold-leg-d.pressureMPa",
+      "rcs-cold-leg-d.temperatureC",
+      "rcs-hot-leg-a.flowKgPerS",
+      "rcs-hot-leg-a.leak.areaFraction",
+      "rcs-hot-leg-a.leakFlowKgPerS",
+      "rcs-hot-leg-a.pressureDropMPa",
+      "rcs-hot-leg-a.pressureMPa",
+      "rcs-hot-leg-a.temperatureC",
+      "rcs-hot-leg-b.flowKgPerS",
+      "rcs-hot-leg-b.leak.areaFraction",
+      "rcs-hot-leg-b.leakFlowKgPerS",
+      "rcs-hot-leg-b.pressureDropMPa",
+      "rcs-hot-leg-b.pressureMPa",
+      "rcs-hot-leg-b.temperatureC",
+      "rcs-hot-leg-c.flowKgPerS",
+      "rcs-hot-leg-c.leak.areaFraction",
+      "rcs-hot-leg-c.leakFlowKgPerS",
+      "rcs-hot-leg-c.pressureDropMPa",
+      "rcs-hot-leg-c.pressureMPa",
+      "rcs-hot-leg-c.temperatureC",
+      "rcs-hot-leg-d.flowKgPerS",
+      "rcs-hot-leg-d.leak.areaFraction",
+      "rcs-hot-leg-d.leakFlowKgPerS",
+      "rcs-hot-leg-d.pressureDropMPa",
+      "rcs-hot-leg-d.pressureMPa",
+      "rcs-hot-leg-d.temperatureC",
+      "safety-accumulator-a-to-cold-leg-a.flowKgPerS",
+      "safety-accumulator-a-to-cold-leg-a.pressureMPa",
+      "safety-accumulator-a-to-cold-leg-a.soluteConcentrationPpm",
+      "safety-accumulator-a-to-cold-leg-a.temperatureC",
+      "safety-accumulator-b-to-cold-leg-b.flowKgPerS",
+      "safety-accumulator-b-to-cold-leg-b.pressureMPa",
+      "safety-accumulator-b-to-cold-leg-b.soluteConcentrationPpm",
+      "safety-accumulator-b-to-cold-leg-b.temperatureC",
+      "safety-accumulator-c-to-cold-leg-c.flowKgPerS",
+      "safety-accumulator-c-to-cold-leg-c.pressureMPa",
+      "safety-accumulator-c-to-cold-leg-c.soluteConcentrationPpm",
+      "safety-accumulator-c-to-cold-leg-c.temperatureC",
+      "safety-accumulator-d-to-cold-leg-d.flowKgPerS",
+      "safety-accumulator-d-to-cold-leg-d.pressureMPa",
+      "safety-accumulator-d-to-cold-leg-d.soluteConcentrationPpm",
+      "safety-accumulator-d-to-cold-leg-d.temperatureC",
+      "safetyAccumulatorA.availableInjectionHeadMPa",
+      "safetyAccumulatorA.checkValveOpenFraction",
+      "safetyAccumulatorA.depletedFraction",
+      "safetyAccumulatorA.fillFlowKgPerS",
+      "safetyAccumulatorA.gasPressureMPa",
+      "safetyAccumulatorA.gasVolumeM3",
+      "safetyAccumulatorA.liquidInventoryKg",
+      "safetyAccumulatorA.outletFlowKgPerS",
+      "safetyAccumulatorA.temperatureC",
+      "safetyAccumulatorB.availableInjectionHeadMPa",
+      "safetyAccumulatorB.checkValveOpenFraction",
+      "safetyAccumulatorB.depletedFraction",
+      "safetyAccumulatorB.fillFlowKgPerS",
+      "safetyAccumulatorB.gasPressureMPa",
+      "safetyAccumulatorB.gasVolumeM3",
+      "safetyAccumulatorB.liquidInventoryKg",
+      "safetyAccumulatorB.outletFlowKgPerS",
+      "safetyAccumulatorB.temperatureC",
+      "safetyAccumulatorC.availableInjectionHeadMPa",
+      "safetyAccumulatorC.checkValveOpenFraction",
+      "safetyAccumulatorC.depletedFraction",
+      "safetyAccumulatorC.fillFlowKgPerS",
+      "safetyAccumulatorC.gasPressureMPa",
+      "safetyAccumulatorC.gasVolumeM3",
+      "safetyAccumulatorC.liquidInventoryKg",
+      "safetyAccumulatorC.outletFlowKgPerS",
+      "safetyAccumulatorC.temperatureC",
+      "safetyAccumulatorD.availableInjectionHeadMPa",
+      "safetyAccumulatorD.checkValveOpenFraction",
+      "safetyAccumulatorD.depletedFraction",
+      "safetyAccumulatorD.fillFlowKgPerS",
+      "safetyAccumulatorD.gasPressureMPa",
+      "safetyAccumulatorD.gasVolumeM3",
+      "safetyAccumulatorD.liquidInventoryKg",
+      "safetyAccumulatorD.outletFlowKgPerS",
+      "safetyAccumulatorD.temperatureC",
+      "safetyBusA.availablePowerMw",
+      "safetyBusA.degraded",
+      "safetyBusA.energized",
+      "safetyBusA.marginMw",
+      "safetyBusA.servedLoadMw",
+      "safetyBusA.voltageFraction",
+      "safetyBusB.availablePowerMw",
+      "safetyBusB.degraded",
+      "safetyBusB.energized",
+      "safetyBusB.marginMw",
+      "safetyBusB.servedLoadMw",
+      "safetyBusB.voltageFraction",
+      "sg-a-steam-to-msiv-a.enthalpyKJPerKg",
+      "sg-a-steam-to-msiv-a.flowKgPerS",
+      "sg-a-steam-to-msiv-a.leak.areaFraction",
+      "sg-a-steam-to-msiv-a.pressureMPa",
+      "sg-a-steam-to-msiv-a.qualityFraction",
+      "sg-a-steam-to-msiv-a.radiationMSvPerH",
+      "sg-a-steam-to-msiv-a.temperatureC",
+      "sg-a-steam-to-msiv-a.voidFraction",
+      "sg-b-steam-to-msiv-b.enthalpyKJPerKg",
+      "sg-b-steam-to-msiv-b.flowKgPerS",
+      "sg-b-steam-to-msiv-b.leak.areaFraction",
+      "sg-b-steam-to-msiv-b.pressureMPa",
+      "sg-b-steam-to-msiv-b.qualityFraction",
+      "sg-b-steam-to-msiv-b.radiationMSvPerH",
+      "sg-b-steam-to-msiv-b.temperatureC",
+      "sg-b-steam-to-msiv-b.voidFraction",
+      "sg-c-steam-to-msiv-c.enthalpyKJPerKg",
+      "sg-c-steam-to-msiv-c.flowKgPerS",
+      "sg-c-steam-to-msiv-c.leak.areaFraction",
+      "sg-c-steam-to-msiv-c.pressureMPa",
+      "sg-c-steam-to-msiv-c.qualityFraction",
+      "sg-c-steam-to-msiv-c.radiationMSvPerH",
+      "sg-c-steam-to-msiv-c.temperatureC",
+      "sg-c-steam-to-msiv-c.voidFraction",
+      "sg-d-steam-to-msiv-d.enthalpyKJPerKg",
+      "sg-d-steam-to-msiv-d.flowKgPerS",
+      "sg-d-steam-to-msiv-d.leak.areaFraction",
+      "sg-d-steam-to-msiv-d.pressureMPa",
+      "sg-d-steam-to-msiv-d.qualityFraction",
+      "sg-d-steam-to-msiv-d.radiationMSvPerH",
+      "sg-d-steam-to-msiv-d.temperatureC",
+      "sg-d-steam-to-msiv-d.voidFraction",
+      "sgA.availableHeatTransferFraction",
+      "sgA.boilingEnergyResidualMw",
+      "sgA.boilingRateKgPerS",
+      "sgA.collapsedLevelPercent",
+      "sgA.feedwaterFlowKgPerS",
+      "sgA.heatTransferMw",
+      "sgA.inventoryPressureBiasMPa",
+      "sgA.levelPercent",
+      "sgA.pressureMPa",
+      "sgA.pressureTargetMPa",
+      "sgA.primaryInletTemperatureC",
+      "sgA.primaryOutletTemperatureC",
+      "sgA.primaryToSecondaryLeakKgPerS",
+      "sgA.secondaryInventoryBalanceResidualKg",
+      "sgA.secondaryInventoryKg",
+      "sgA.secondaryRadiationMSvPerH",
+      "sgA.secondaryTemperatureC",
+      "sgA.steamFlowKgPerS",
+      "sgA.steamMassBalanceResidualKg",
+      "sgA.steamMassKg",
+      "sgA.steamMassPressureBiasMPa",
+      "sgA.steamOutflowKgPerS",
+      "sgA.steamQualityFraction",
+      "sgA.swellLevelPercent",
+      "sgA.temperaturePressureBiasMPa",
+      "sgA.tubeCoverageFraction",
+      "sgA.tubeLeakFraction",
+      "sgA.tubeMetalTemperatureC",
+      "sgA.tubeUncoveredFraction",
+      "sgA.voidFraction",
+      "sgB.availableHeatTransferFraction",
+      "sgB.boilingEnergyResidualMw",
+      "sgB.boilingRateKgPerS",
+      "sgB.collapsedLevelPercent",
+      "sgB.feedwaterFlowKgPerS",
+      "sgB.heatTransferMw",
+      "sgB.inventoryPressureBiasMPa",
+      "sgB.levelPercent",
+      "sgB.pressureMPa",
+      "sgB.pressureTargetMPa",
+      "sgB.primaryInletTemperatureC",
+      "sgB.primaryOutletTemperatureC",
+      "sgB.primaryToSecondaryLeakKgPerS",
+      "sgB.secondaryInventoryBalanceResidualKg",
+      "sgB.secondaryInventoryKg",
+      "sgB.secondaryRadiationMSvPerH",
+      "sgB.secondaryTemperatureC",
+      "sgB.steamFlowKgPerS",
+      "sgB.steamMassBalanceResidualKg",
+      "sgB.steamMassKg",
+      "sgB.steamMassPressureBiasMPa",
+      "sgB.steamOutflowKgPerS",
+      "sgB.steamQualityFraction",
+      "sgB.swellLevelPercent",
+      "sgB.temperaturePressureBiasMPa",
+      "sgB.tubeCoverageFraction",
+      "sgB.tubeLeakFraction",
+      "sgB.tubeMetalTemperatureC",
+      "sgB.tubeUncoveredFraction",
+      "sgB.voidFraction",
+      "sgC.availableHeatTransferFraction",
+      "sgC.boilingEnergyResidualMw",
+      "sgC.boilingRateKgPerS",
+      "sgC.collapsedLevelPercent",
+      "sgC.feedwaterFlowKgPerS",
+      "sgC.heatTransferMw",
+      "sgC.inventoryPressureBiasMPa",
+      "sgC.levelPercent",
+      "sgC.pressureMPa",
+      "sgC.pressureTargetMPa",
+      "sgC.primaryInletTemperatureC",
+      "sgC.primaryOutletTemperatureC",
+      "sgC.primaryToSecondaryLeakKgPerS",
+      "sgC.secondaryInventoryBalanceResidualKg",
+      "sgC.secondaryInventoryKg",
+      "sgC.secondaryRadiationMSvPerH",
+      "sgC.secondaryTemperatureC",
+      "sgC.steamFlowKgPerS",
+      "sgC.steamMassBalanceResidualKg",
+      "sgC.steamMassKg",
+      "sgC.steamMassPressureBiasMPa",
+      "sgC.steamOutflowKgPerS",
+      "sgC.steamQualityFraction",
+      "sgC.swellLevelPercent",
+      "sgC.temperaturePressureBiasMPa",
+      "sgC.tubeCoverageFraction",
+      "sgC.tubeLeakFraction",
+      "sgC.tubeMetalTemperatureC",
+      "sgC.tubeUncoveredFraction",
+      "sgC.voidFraction",
+      "sgD.availableHeatTransferFraction",
+      "sgD.boilingEnergyResidualMw",
+      "sgD.boilingRateKgPerS",
+      "sgD.collapsedLevelPercent",
+      "sgD.feedwaterFlowKgPerS",
+      "sgD.heatTransferMw",
+      "sgD.inventoryPressureBiasMPa",
+      "sgD.levelPercent",
+      "sgD.pressureMPa",
+      "sgD.pressureTargetMPa",
+      "sgD.primaryInletTemperatureC",
+      "sgD.primaryOutletTemperatureC",
+      "sgD.primaryToSecondaryLeakKgPerS",
+      "sgD.secondaryInventoryBalanceResidualKg",
+      "sgD.secondaryInventoryKg",
+      "sgD.secondaryRadiationMSvPerH",
+      "sgD.secondaryTemperatureC",
+      "sgD.steamFlowKgPerS",
+      "sgD.steamMassBalanceResidualKg",
+      "sgD.steamMassKg",
+      "sgD.steamMassPressureBiasMPa",
+      "sgD.steamOutflowKgPerS",
+      "sgD.steamQualityFraction",
+      "sgD.swellLevelPercent",
+      "sgD.temperaturePressureBiasMPa",
+      "sgD.tubeCoverageFraction",
+      "sgD.tubeLeakFraction",
+      "sgD.tubeMetalTemperatureC",
+      "sgD.tubeUncoveredFraction",
+      "sgD.voidFraction",
+      "turbine-afw-pump-to-header.flowKgPerS",
+      "turbine-afw-pump-to-header.temperatureC",
+      "turbine-exhaust-to-condenser.flowKgPerS",
+      "turbine-exhaust-to-condenser.temperatureC",
+      "turbine-stop-valve-to-turbine.flowKgPerS",
+      "turbine-stop-valve-to-turbine.pressureMPa",
+      "turbine-stop-valve-to-turbine.temperatureC",
+      "turbine.electricMw",
+      "turbine.exhaustTemperatureC",
+      "turbine.loadFraction",
+      "turbine.steamAvailabilityFraction",
+      "turbine.steamDemandKgPerS",
+      "turbine.steamFlowKgPerS",
+      "turbineStopValve.autoOpenActive",
+      "turbineStopValve.availablePressureDropMPa",
+      "turbineStopValve.capacityLimitedFlowKgPerS",
+      "turbineStopValve.demandPositionFraction",
+      "turbineStopValve.effectivePositionFraction",
+      "turbineStopValve.flowBalanceResidualKgPerS",
+      "turbineStopValve.inletFlowKgPerS",
+      "turbineStopValve.leakageFlowKgPerS",
+      "turbineStopValve.outletFlowKgPerS",
+      "turbineStopValve.positionFraction",
+      "turbineStopValve.reverseFlowKgPerS",
+      "ultimate-heat-sink-to-circulating-water-pump.flowKgPerS",
+      "ultimate-heat-sink-to-circulating-water-pump.temperatureC",
+      "ultimateHeatSink.availableOutletFlowKgPerS",
+      "ultimateHeatSink.inventoryKg",
+      "ultimateHeatSink.levelPercent",
+      "ultimateHeatSink.makeupFlowKgPerS",
+      "ultimateHeatSink.soluteConcentrationPpm",
+      "ultimateHeatSink.temperatureC",
+      "unitAuxTransformer.availablePowerMw",
+      "unitAuxTransformer.energized",
+      "unitAuxTransformer.loadMw",
+      "unitAuxTransformer.voltageFraction",
+      "vct-to-charging-pump.flowKgPerS",
+      "vct-to-charging-pump.soluteConcentrationPpm",
+      "vct-to-charging-pump.temperatureC",
+      "vessel-release-to-containment.flowKgPerS",
+      "vessel-release-to-containment.radiationMSvPerH",
+      "vessel-release-to-containment.temperatureC",
+      "vessel.boronConcentrationPpm",
+      "vessel.chargingFlowKgPerS",
+      "vessel.compressibilityPressureBiasMPa",
+      "vessel.letdownFlowKgPerS",
+      "vessel.meanPrimaryCoolantTemperatureC",
+      "vessel.netInventoryFlowKgPerS",
+      "vessel.primaryCoolantInventoryDeviationKg",
+      "vessel.primaryCoolantInventoryKg",
+      "vessel.primaryInventoryBalanceResidualKg",
+      "vessel.primaryLeakFlowKgPerS",
+      "vessel.primaryPressureBiasMPa",
+      "vessel.primaryReleaseRadiationMSvPerH",
+      "vessel.reliefOutflowKgPerS",
+      "vessel.safetyInjectionFlowKgPerS",
+      "vessel.thermalExpansionPressureBiasMPa",
+      "vessel.tubeLeakFlowKgPerS",
+      "vitalBatteryA.availablePowerMw",
+      "vitalBatteryA.energized",
+      "vitalBatteryA.stateOfChargeFraction",
+      "vitalBatteryA.voltageFraction",
+      "vitalBatteryB.availablePowerMw",
+      "vitalBatteryB.energized",
+      "vitalBatteryB.stateOfChargeFraction",
+      "vitalBatteryB.voltageFraction",
+      "volumeControlTank.availableOutletFlowKgPerS",
+      "volumeControlTank.inventoryKg",
+      "volumeControlTank.levelPercent",
+      "volumeControlTank.makeupFlowKgPerS",
+      "volumeControlTank.soluteConcentrationPpm",
+      "volumeControlTank.temperatureC"
+    ],
+    "allowedRegions": [
+      "alarms",
+      "heat-transfer",
+      "primary",
+      "secondary",
+      "support",
+      "unit-status"
+    ]
+  },
+  "templates": {
+    "surfaces": [
+      {
+        "id": "unit-overview",
+        "title": "PWR Unit Overview",
+        "description": "Information-rich overview display for one pressurized-water-reactor unit.",
+        "regions": [
+          {
+            "id": "unit-status",
+            "label": "Unit status",
+            "role": "unit-status",
+            "order": 0
+          },
+          {
+            "id": "primary",
+            "label": "Primary system",
+            "role": "primary-system",
+            "order": 1
+          },
+          {
+            "id": "heat-transfer",
+            "label": "Steam generators",
+            "role": "heat-transfer",
+            "order": 2
+          },
+          {
+            "id": "secondary",
+            "label": "Secondary system",
+            "role": "secondary-system",
+            "order": 3
+          },
+          {
+            "id": "support",
+            "label": "Support systems",
+            "role": "support-system",
+            "order": 4
+          },
+          {
+            "id": "alarms",
+            "label": "Alarms",
+            "role": "alarms",
+            "order": 5
+          }
+        ],
+        "lenses": [
+          {
+            "id": "all",
+            "label": "Full overview",
+            "description": "Show the authored overview surface."
+          },
+          {
+            "id": "primary",
+            "label": "Primary coolant",
+            "description": "Project primary coolant components and paths.",
+            "lens": {
+              "mode": "service-layer",
+              "service": "primaryCoolant",
+              "selectedConnectionIds": []
+            }
+          },
+          {
+            "id": "steam",
+            "label": "Steam path",
+            "description": "Project main steam and exhaust paths.",
+            "lens": {
+              "mode": "service-layer",
+              "service": "mainSteam",
+              "selectedConnectionIds": []
+            }
+          },
+          {
+            "id": "feedwater",
+            "label": "Feedwater",
+            "description": "Project feedwater components and paths.",
+            "lens": {
+              "mode": "service-layer",
+              "service": "feedwater",
+              "selectedConnectionIds": []
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "unit-status-banner",
+            "label": "Unit Status",
+            "region": "unit-status",
+            "binds": [
+              {
+                "key": "thermalPower",
+                "label": "Thermal power",
+                "variablePath": "core.totalThermalPowerMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "electricOutput",
+                "label": "Electric output",
+                "variablePath": "turbine.electricMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "reactivity",
+                "label": "Reactivity",
+                "variablePath": "core.effectiveReactivityPcm",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "pzrPressure",
+                "label": "RCS pressure",
+                "variablePath": "pressurizer.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "cooling",
+                "label": "Core cooling",
+                "variablePath": "core.coreCoolingAvailabilityFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "heatDeficit",
+                "label": "Heat deficit",
+                "variablePath": "core.coreHeatRemovalDeficitMw",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "reactor-vessel",
+            "label": "Reactor Vessel",
+            "region": "primary",
+            "role": "reactor-vessel",
+            "binds": [
+              {
+                "key": "power",
+                "label": "Core power",
+                "variablePath": "core.totalThermalPowerMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "coolant",
+                "label": "Coolant temp",
+                "variablePath": "vessel.meanPrimaryCoolantTemperatureC",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "inventory",
+                "label": "Inventory",
+                "variablePath": "vessel.primaryCoolantInventoryKg",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "cooling",
+                "label": "Cooling",
+                "variablePath": "core.coreCoolingAvailabilityFraction",
+                "digits": 2,
+                "display": "percent"
+              }
+            ]
+          },
+          {
+            "id": "pressurizer",
+            "label": "Pressurizer",
+            "region": "primary",
+            "role": "pressurizer",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Level",
+                "variablePath": "pressurizer.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "pressure",
+                "label": "Pressure",
+                "variablePath": "pressurizer.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "relief",
+                "label": "Relief",
+                "variablePath": "pressurizer.reliefFlowKgPerS",
+                "digits": 1,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "sg-a",
+            "label": "SG A",
+            "region": "heat-transfer",
+            "role": "steam-generator",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Level",
+                "variablePath": "sgA.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "pressure",
+                "label": "P",
+                "variablePath": "sgA.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "steam",
+                "label": "Steam",
+                "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "feedwater",
+                "label": "FW",
+                "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "heat",
+                "label": "Heat",
+                "variablePath": "sgA.heatTransferMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "tubeCoverage",
+                "label": "Tube cov",
+                "variablePath": "sgA.tubeCoverageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "radiation",
+                "label": "Rad",
+                "variablePath": "sgA.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "sg-b",
+            "label": "SG B",
+            "region": "heat-transfer",
+            "role": "steam-generator",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Level",
+                "variablePath": "sgB.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "pressure",
+                "label": "P",
+                "variablePath": "sgB.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "steam",
+                "label": "Steam",
+                "variablePath": "sg-b-steam-to-msiv-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "feedwater",
+                "label": "FW",
+                "variablePath": "feedwater-control-valve-b-to-sg-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "heat",
+                "label": "Heat",
+                "variablePath": "sgB.heatTransferMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "tubeCoverage",
+                "label": "Tube cov",
+                "variablePath": "sgB.tubeCoverageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "radiation",
+                "label": "Rad",
+                "variablePath": "sgB.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "sg-c",
+            "label": "SG C",
+            "region": "heat-transfer",
+            "role": "steam-generator",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Level",
+                "variablePath": "sgC.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "pressure",
+                "label": "P",
+                "variablePath": "sgC.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "steam",
+                "label": "Steam",
+                "variablePath": "sg-c-steam-to-msiv-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "feedwater",
+                "label": "FW",
+                "variablePath": "feedwater-control-valve-c-to-sg-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "heat",
+                "label": "Heat",
+                "variablePath": "sgC.heatTransferMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "tubeCoverage",
+                "label": "Tube cov",
+                "variablePath": "sgC.tubeCoverageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "radiation",
+                "label": "Rad",
+                "variablePath": "sgC.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "sg-d",
+            "label": "SG D",
+            "region": "heat-transfer",
+            "role": "steam-generator",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Level",
+                "variablePath": "sgD.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "pressure",
+                "label": "P",
+                "variablePath": "sgD.pressureMPa",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "steam",
+                "label": "Steam",
+                "variablePath": "sg-d-steam-to-msiv-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "feedwater",
+                "label": "FW",
+                "variablePath": "feedwater-control-valve-d-to-sg-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "heat",
+                "label": "Heat",
+                "variablePath": "sgD.heatTransferMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "tubeCoverage",
+                "label": "Tube cov",
+                "variablePath": "sgD.tubeCoverageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "radiation",
+                "label": "Rad",
+                "variablePath": "sgD.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-a",
+            "label": "RCP A",
+            "region": "primary",
+            "role": "reactor-coolant-pump",
+            "binds": [
+              {
+                "key": "speed",
+                "label": "Speed",
+                "variablePath": "rcpA.speedFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "flow",
+                "label": "Loop flow",
+                "variablePath": "rcpA.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-b",
+            "label": "RCP B",
+            "region": "primary",
+            "role": "reactor-coolant-pump",
+            "binds": [
+              {
+                "key": "speed",
+                "label": "Speed",
+                "variablePath": "rcpB.speedFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "flow",
+                "label": "Loop flow",
+                "variablePath": "rcpB.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-c",
+            "label": "RCP C",
+            "region": "primary",
+            "role": "reactor-coolant-pump",
+            "binds": [
+              {
+                "key": "speed",
+                "label": "Speed",
+                "variablePath": "rcpC.speedFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "flow",
+                "label": "Loop flow",
+                "variablePath": "rcpC.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-d",
+            "label": "RCP D",
+            "region": "primary",
+            "role": "reactor-coolant-pump",
+            "binds": [
+              {
+                "key": "speed",
+                "label": "Speed",
+                "variablePath": "rcpD.speedFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "flow",
+                "label": "Loop flow",
+                "variablePath": "rcpD.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "main-steam-header",
+            "label": "Main Steam Header",
+            "region": "secondary",
+            "role": "main-steam-header",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Header flow",
+                "variablePath": "main-steam-header-to-turbine-stop-valve.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "turbine",
+            "label": "Turbine Generator",
+            "region": "secondary",
+            "role": "turbine-generator",
+            "binds": [
+              {
+                "key": "output",
+                "label": "Output",
+                "variablePath": "turbine.electricMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "steam",
+                "label": "Steam use",
+                "variablePath": "turbine.steamFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "availability",
+                "label": "Steam avail",
+                "variablePath": "turbine.steamAvailabilityFraction",
+                "digits": 2,
+                "display": "percent"
+              }
+            ]
+          },
+          {
+            "id": "condenser",
+            "label": "Condenser",
+            "region": "secondary",
+            "role": "condenser",
+            "binds": [
+              {
+                "key": "level",
+                "label": "Hotwell",
+                "variablePath": "condenser.condensateLevelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "backPressure",
+                "label": "Backpressure",
+                "variablePath": "condenser.backPressurePa",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "heatRejected",
+                "label": "Heat rejected",
+                "variablePath": "condenser.heatRejectedMw",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "cooling",
+                "label": "CW avail",
+                "variablePath": "condenser.coolingWaterAvailabilityFraction",
+                "digits": 2,
+                "display": "percent"
+              }
+            ]
+          },
+          {
+            "id": "feedwater-header",
+            "label": "Feedwater Header",
+            "region": "support",
+            "role": "feedwater-header",
+            "binds": [
+              {
+                "key": "tankLevel",
+                "label": "Tank",
+                "variablePath": "feedwaterTank.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "availableFlow",
+                "label": "Available",
+                "variablePath": "feedwaterTank.availableOutletFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              },
+              {
+                "key": "auxTank",
+                "label": "AFW tank",
+                "variablePath": "auxFeedwaterTank.levelPercent",
+                "digits": 0,
+                "display": "percent"
+              },
+              {
+                "key": "auxAvailable",
+                "label": "AFW avail",
+                "variablePath": "auxFeedwaterTank.availableOutletFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "electrical",
+            "label": "Safety Buses",
+            "region": "support",
+            "role": "electrical",
+            "binds": [
+              {
+                "key": "busA",
+                "label": "Bus A",
+                "variablePath": "safetyBusA.voltageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "busB",
+                "label": "Bus B",
+                "variablePath": "safetyBusB.voltageFraction",
+                "digits": 2,
+                "display": "percent"
+              },
+              {
+                "key": "loadA",
+                "label": "Load A",
+                "variablePath": "safetyBusA.servedLoadMw",
+                "digits": 1,
+                "display": "number"
+              },
+              {
+                "key": "loadB",
+                "label": "Load B",
+                "variablePath": "safetyBusB.servedLoadMw",
+                "digits": 1,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "alarm-strip",
+            "label": "Alarm Focus",
+            "region": "alarms",
+            "binds": [
+              {
+                "key": "containmentPressure",
+                "label": "Containment",
+                "variablePath": "containment.pressureMPa",
+                "digits": 3,
+                "display": "number"
+              },
+              {
+                "key": "sgARadiation",
+                "label": "SG A rad",
+                "variablePath": "sgA.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "sgBRadiation",
+                "label": "SG B rad",
+                "variablePath": "sgB.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "sgCRadiation",
+                "label": "SG C rad",
+                "variablePath": "sgC.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              },
+              {
+                "key": "sgDRadiation",
+                "label": "SG D rad",
+                "variablePath": "sgD.secondaryRadiationMSvPerH",
+                "digits": 2,
+                "display": "number"
+              }
+            ]
+          }
+        ],
+        "paths": [
+          {
+            "id": "primary-hot-leg-a",
+            "label": "Loop A hot leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Hot-leg flow",
+                "variablePath": "rcs-hot-leg-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-cold-leg-a",
+            "label": "Loop A cold leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Cold-leg flow",
+                "variablePath": "rcs-cold-leg-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-a-to-core",
+            "label": "Loop A pump discharge",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Pump flow",
+                "variablePath": "rcpA.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-hot-leg-b",
+            "label": "Loop B hot leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Hot-leg flow",
+                "variablePath": "rcs-hot-leg-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-cold-leg-b",
+            "label": "Loop B cold leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Cold-leg flow",
+                "variablePath": "rcs-cold-leg-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-b-to-core",
+            "label": "Loop B pump discharge",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Pump flow",
+                "variablePath": "rcpB.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-hot-leg-c",
+            "label": "Loop C hot leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Hot-leg flow",
+                "variablePath": "rcs-hot-leg-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-cold-leg-c",
+            "label": "Loop C cold leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Cold-leg flow",
+                "variablePath": "rcs-cold-leg-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-c-to-core",
+            "label": "Loop C pump discharge",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Pump flow",
+                "variablePath": "rcpC.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-hot-leg-d",
+            "label": "Loop D hot leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Hot-leg flow",
+                "variablePath": "rcs-hot-leg-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "primary-cold-leg-d",
+            "label": "Loop D cold leg",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Cold-leg flow",
+                "variablePath": "rcs-cold-leg-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "rcp-d-to-core",
+            "label": "Loop D pump discharge",
+            "service": "primary",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Pump flow",
+                "variablePath": "rcpD.loopFlowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "steam-a-to-header",
+            "label": "SG A steam",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Steam flow",
+                "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "feedwater-to-sg-a",
+            "label": "SG A feedwater",
+            "service": "feedwater",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Feedwater flow",
+                "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "steam-b-to-header",
+            "label": "SG B steam",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Steam flow",
+                "variablePath": "sg-b-steam-to-msiv-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "feedwater-to-sg-b",
+            "label": "SG B feedwater",
+            "service": "feedwater",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Feedwater flow",
+                "variablePath": "feedwater-control-valve-b-to-sg-b.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "steam-c-to-header",
+            "label": "SG C steam",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Steam flow",
+                "variablePath": "sg-c-steam-to-msiv-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "feedwater-to-sg-c",
+            "label": "SG C feedwater",
+            "service": "feedwater",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Feedwater flow",
+                "variablePath": "feedwater-control-valve-c-to-sg-c.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "steam-d-to-header",
+            "label": "SG D steam",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Steam flow",
+                "variablePath": "sg-d-steam-to-msiv-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "feedwater-to-sg-d",
+            "label": "SG D feedwater",
+            "service": "feedwater",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Feedwater flow",
+                "variablePath": "feedwater-control-valve-d-to-sg-d.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "main-steam-to-turbine",
+            "label": "Main steam to turbine",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Header flow",
+                "variablePath": "main-steam-header-to-turbine-stop-valve.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          },
+          {
+            "id": "turbine-exhaust-to-condenser",
+            "label": "Turbine exhaust",
+            "service": "steam",
+            "binds": [
+              {
+                "key": "flow",
+                "label": "Exhaust flow",
+                "variablePath": "turbine-exhaust-to-condenser.flowKgPerS",
+                "digits": 0,
+                "display": "number"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "widgetsBySurface": {
+    "unit-overview": [
+      {
+        "id": "alarm-strip",
+        "type": "alarmStrip",
+        "componentIds": [],
+        "ports": [],
+        "binds": [
+          {
+            "key": "containmentPressure",
+            "variablePath": "containment.pressureMPa"
+          },
+          {
+            "key": "sgARadiation",
+            "variablePath": "sgA.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "sgBRadiation",
+            "variablePath": "sgB.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "sgCRadiation",
+            "variablePath": "sgC.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "sgDRadiation",
+            "variablePath": "sgD.secondaryRadiationMSvPerH"
+          }
+        ]
+      },
+      {
+        "id": "condenser",
+        "type": "vessel",
+        "componentIds": [
+          "condenser"
+        ],
+        "role": "condenser",
+        "ports": [
+          "condensateOut",
+          "steamIn"
+        ],
+        "binds": [
+          {
+            "key": "backPressure",
+            "variablePath": "condenser.backPressurePa"
+          },
+          {
+            "key": "cooling",
+            "variablePath": "condenser.coolingWaterAvailabilityFraction"
+          },
+          {
+            "key": "heatRejected",
+            "variablePath": "condenser.heatRejectedMw"
+          },
+          {
+            "key": "level",
+            "variablePath": "condenser.condensateLevelPercent"
+          }
+        ]
+      },
+      {
+        "id": "electrical",
+        "type": "numericReadout",
+        "componentIds": [],
+        "role": "electrical",
+        "ports": [],
+        "binds": [
+          {
+            "key": "busA",
+            "variablePath": "safetyBusA.voltageFraction"
+          },
+          {
+            "key": "busB",
+            "variablePath": "safetyBusB.voltageFraction"
+          },
+          {
+            "key": "loadA",
+            "variablePath": "safetyBusA.servedLoadMw"
+          },
+          {
+            "key": "loadB",
+            "variablePath": "safetyBusB.servedLoadMw"
+          }
+        ]
+      },
+      {
+        "id": "feedwater-header",
+        "type": "numericReadout",
+        "componentIds": [
+          "feedwaterTank",
+          "feedwaterHeader"
+        ],
+        "role": "feedwater-header",
+        "ports": [
+          "outA",
+          "outB",
+          "outC",
+          "outD"
+        ],
+        "binds": [
+          {
+            "key": "auxAvailable",
+            "variablePath": "auxFeedwaterTank.availableOutletFlowKgPerS"
+          },
+          {
+            "key": "auxTank",
+            "variablePath": "auxFeedwaterTank.levelPercent"
+          },
+          {
+            "key": "availableFlow",
+            "variablePath": "feedwaterTank.availableOutletFlowKgPerS"
+          },
+          {
+            "key": "tankLevel",
+            "variablePath": "feedwaterTank.levelPercent"
+          }
+        ]
+      },
+      {
+        "id": "main-steam-header",
+        "type": "numericReadout",
+        "componentIds": [],
+        "role": "main-steam-header",
+        "ports": [
+          "inA",
+          "inB",
+          "inC",
+          "inD",
+          "outlet"
+        ],
+        "binds": [
+          {
+            "key": "flow",
+            "variablePath": "main-steam-header-to-turbine-stop-valve.flowKgPerS"
+          }
+        ]
+      },
+      {
+        "id": "pressurizer",
+        "type": "vessel",
+        "componentIds": [
+          "pressurizer"
+        ],
+        "role": "pressurizer",
+        "ports": [
+          "surgeLine"
+        ],
+        "binds": [
+          {
+            "key": "level",
+            "variablePath": "pressurizer.levelPercent"
+          },
+          {
+            "key": "pressure",
+            "variablePath": "pressurizer.pressureMPa"
+          },
+          {
+            "key": "relief",
+            "variablePath": "pressurizer.reliefFlowKgPerS"
+          }
+        ]
+      },
+      {
+        "id": "rcp-a",
+        "type": "pump",
+        "componentIds": [
+          "rcpA"
+        ],
+        "role": "reactor-coolant-pump",
+        "ports": [
+          "inlet",
+          "outlet"
+        ],
+        "binds": [
+          {
+            "key": "flow",
+            "variablePath": "rcpA.loopFlowKgPerS"
+          },
+          {
+            "key": "speed",
+            "variablePath": "rcpA.speedFraction"
+          }
+        ]
+      },
+      {
+        "id": "rcp-b",
+        "type": "pump",
+        "componentIds": [
+          "rcpB"
+        ],
+        "role": "reactor-coolant-pump",
+        "ports": [
+          "inlet",
+          "outlet"
+        ],
+        "binds": [
+          {
+            "key": "flow",
+            "variablePath": "rcpB.loopFlowKgPerS"
+          },
+          {
+            "key": "speed",
+            "variablePath": "rcpB.speedFraction"
+          }
+        ]
+      },
+      {
+        "id": "rcp-c",
+        "type": "pump",
+        "componentIds": [
+          "rcpC"
+        ],
+        "role": "reactor-coolant-pump",
+        "ports": [
+          "inlet",
+          "outlet"
+        ],
+        "binds": [
+          {
+            "key": "flow",
+            "variablePath": "rcpC.loopFlowKgPerS"
+          },
+          {
+            "key": "speed",
+            "variablePath": "rcpC.speedFraction"
+          }
+        ]
+      },
+      {
+        "id": "rcp-d",
+        "type": "pump",
+        "componentIds": [
+          "rcpD"
+        ],
+        "role": "reactor-coolant-pump",
+        "ports": [
+          "inlet",
+          "outlet"
+        ],
+        "binds": [
+          {
+            "key": "flow",
+            "variablePath": "rcpD.loopFlowKgPerS"
+          },
+          {
+            "key": "speed",
+            "variablePath": "rcpD.speedFraction"
+          }
+        ]
+      },
+      {
+        "id": "reactor-vessel",
+        "type": "vessel",
+        "componentIds": [
+          "core",
+          "vessel"
+        ],
+        "role": "reactor-vessel",
+        "ports": [
+          "coldLegA",
+          "coldLegB",
+          "coldLegC",
+          "coldLegD",
+          "hotLegA",
+          "hotLegB",
+          "hotLegC",
+          "hotLegD"
+        ],
+        "binds": [
+          {
+            "key": "coolant",
+            "variablePath": "vessel.meanPrimaryCoolantTemperatureC"
+          },
+          {
+            "key": "cooling",
+            "variablePath": "core.coreCoolingAvailabilityFraction"
+          },
+          {
+            "key": "inventory",
+            "variablePath": "vessel.primaryCoolantInventoryKg"
+          },
+          {
+            "key": "power",
+            "variablePath": "core.totalThermalPowerMw"
+          }
+        ]
+      },
+      {
+        "id": "sg-a",
+        "type": "heatExchanger",
+        "componentIds": [
+          "sgA"
+        ],
+        "role": "steam-generator",
+        "ports": [
+          "feedwaterIn",
+          "primaryIn",
+          "primaryOut",
+          "steamOut"
+        ],
+        "binds": [
+          {
+            "key": "feedwater",
+            "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS"
+          },
+          {
+            "key": "heat",
+            "variablePath": "sgA.heatTransferMw"
+          },
+          {
+            "key": "level",
+            "variablePath": "sgA.levelPercent"
+          },
+          {
+            "key": "pressure",
+            "variablePath": "sgA.pressureMPa"
+          },
+          {
+            "key": "radiation",
+            "variablePath": "sgA.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "steam",
+            "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS"
+          },
+          {
+            "key": "tubeCoverage",
+            "variablePath": "sgA.tubeCoverageFraction"
+          }
+        ]
+      },
+      {
+        "id": "sg-b",
+        "type": "heatExchanger",
+        "componentIds": [
+          "sgB"
+        ],
+        "role": "steam-generator",
+        "ports": [
+          "feedwaterIn",
+          "primaryIn",
+          "primaryOut",
+          "steamOut"
+        ],
+        "binds": [
+          {
+            "key": "feedwater",
+            "variablePath": "feedwater-control-valve-b-to-sg-b.flowKgPerS"
+          },
+          {
+            "key": "heat",
+            "variablePath": "sgB.heatTransferMw"
+          },
+          {
+            "key": "level",
+            "variablePath": "sgB.levelPercent"
+          },
+          {
+            "key": "pressure",
+            "variablePath": "sgB.pressureMPa"
+          },
+          {
+            "key": "radiation",
+            "variablePath": "sgB.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "steam",
+            "variablePath": "sg-b-steam-to-msiv-b.flowKgPerS"
+          },
+          {
+            "key": "tubeCoverage",
+            "variablePath": "sgB.tubeCoverageFraction"
+          }
+        ]
+      },
+      {
+        "id": "sg-c",
+        "type": "heatExchanger",
+        "componentIds": [
+          "sgC"
+        ],
+        "role": "steam-generator",
+        "ports": [
+          "feedwaterIn",
+          "primaryIn",
+          "primaryOut",
+          "steamOut"
+        ],
+        "binds": [
+          {
+            "key": "feedwater",
+            "variablePath": "feedwater-control-valve-c-to-sg-c.flowKgPerS"
+          },
+          {
+            "key": "heat",
+            "variablePath": "sgC.heatTransferMw"
+          },
+          {
+            "key": "level",
+            "variablePath": "sgC.levelPercent"
+          },
+          {
+            "key": "pressure",
+            "variablePath": "sgC.pressureMPa"
+          },
+          {
+            "key": "radiation",
+            "variablePath": "sgC.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "steam",
+            "variablePath": "sg-c-steam-to-msiv-c.flowKgPerS"
+          },
+          {
+            "key": "tubeCoverage",
+            "variablePath": "sgC.tubeCoverageFraction"
+          }
+        ]
+      },
+      {
+        "id": "sg-d",
+        "type": "heatExchanger",
+        "componentIds": [
+          "sgD"
+        ],
+        "role": "steam-generator",
+        "ports": [
+          "feedwaterIn",
+          "primaryIn",
+          "primaryOut",
+          "steamOut"
+        ],
+        "binds": [
+          {
+            "key": "feedwater",
+            "variablePath": "feedwater-control-valve-d-to-sg-d.flowKgPerS"
+          },
+          {
+            "key": "heat",
+            "variablePath": "sgD.heatTransferMw"
+          },
+          {
+            "key": "level",
+            "variablePath": "sgD.levelPercent"
+          },
+          {
+            "key": "pressure",
+            "variablePath": "sgD.pressureMPa"
+          },
+          {
+            "key": "radiation",
+            "variablePath": "sgD.secondaryRadiationMSvPerH"
+          },
+          {
+            "key": "steam",
+            "variablePath": "sg-d-steam-to-msiv-d.flowKgPerS"
+          },
+          {
+            "key": "tubeCoverage",
+            "variablePath": "sgD.tubeCoverageFraction"
+          }
+        ]
+      },
+      {
+        "id": "turbine",
+        "type": "pump",
+        "componentIds": [
+          "turbine"
+        ],
+        "role": "turbine-generator",
+        "ports": [
+          "exhaust",
+          "steamIn"
+        ],
+        "binds": [
+          {
+            "key": "availability",
+            "variablePath": "turbine.steamAvailabilityFraction"
+          },
+          {
+            "key": "output",
+            "variablePath": "turbine.electricMw"
+          },
+          {
+            "key": "steam",
+            "variablePath": "turbine.steamFlowKgPerS"
+          }
+        ]
+      },
+      {
+        "id": "unit-status-banner",
+        "type": "statusBanner",
+        "componentIds": [],
+        "ports": [],
+        "binds": [
+          {
+            "key": "cooling",
+            "variablePath": "core.coreCoolingAvailabilityFraction"
+          },
+          {
+            "key": "electricOutput",
+            "variablePath": "turbine.electricMw"
+          },
+          {
+            "key": "heatDeficit",
+            "variablePath": "core.coreHeatRemovalDeficitMw"
+          },
+          {
+            "key": "pzrPressure",
+            "variablePath": "pressurizer.pressureMPa"
+          },
+          {
+            "key": "reactivity",
+            "variablePath": "core.effectiveReactivityPcm"
+          },
+          {
+            "key": "thermalPower",
+            "variablePath": "core.totalThermalPowerMw"
+          }
+        ]
+      }
+    ]
+  }
+}

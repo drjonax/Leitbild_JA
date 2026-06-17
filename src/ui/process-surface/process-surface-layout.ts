@@ -29,10 +29,26 @@ const storageKeyFor = (config: {
   readonly controlInstanceId: ControlInstanceId
   readonly systemId: string
   readonly surfaceId: string
+  readonly designLibraryId: string
+}): string =>
+  `${layoutStoragePrefix}:${config.controlInstanceId}:${config.systemId}:${config.surfaceId}:${config.designLibraryId}`
+
+const windowStorageKeyFor = (config: {
+  readonly controlInstanceId: ControlInstanceId
+  readonly systemId: string
+  readonly surfaceId: string
+  readonly designLibraryId: string
+}): string =>
+  `${windowStoragePrefix}:${config.controlInstanceId}:${config.systemId}:${config.surfaceId}:${config.designLibraryId}`
+
+const legacyStorageKeyFor = (config: {
+  readonly controlInstanceId: ControlInstanceId
+  readonly systemId: string
+  readonly surfaceId: string
 }): string =>
   `${layoutStoragePrefix}:${config.controlInstanceId}:${config.systemId}:${config.surfaceId}`
 
-const windowStorageKeyFor = (config: {
+const legacyWindowStorageKeyFor = (config: {
   readonly controlInstanceId: ControlInstanceId
   readonly systemId: string
   readonly surfaceId: string
@@ -84,11 +100,14 @@ export const readProcessSurfaceLayout = (
     readonly controlInstanceId: ControlInstanceId
     readonly systemId: string
     readonly surfaceId: string
+    readonly designLibraryId?: string
   },
   storage: StorageLike | null = browserStorage(),
 ): ProcessSurfaceLayout => {
   if (!storage) return {}
-  const raw = storage.getItem(storageKeyFor(config))
+  const designLibraryId = config.designLibraryId ?? 'reference'
+  const raw = storage.getItem(storageKeyFor({ ...config, designLibraryId }))
+    ?? storage.getItem(legacyStorageKeyFor(config))
   if (raw === null) return {}
   let parsed: unknown
   try {
@@ -104,12 +123,13 @@ export const storeProcessSurfaceLayout = (
     readonly controlInstanceId: ControlInstanceId
     readonly systemId: string
     readonly surfaceId: string
+    readonly designLibraryId?: string
     readonly layout: ProcessSurfaceLayout
   },
   storage: StorageLike | null = browserStorage(),
 ): void => {
   if (!storage) return
-  storage.setItem(storageKeyFor(config), JSON.stringify(config.layout))
+  storage.setItem(storageKeyFor({ ...config, designLibraryId: config.designLibraryId ?? 'reference' }), JSON.stringify(config.layout))
 }
 
 export const readProcessSurfaceWindowBounds = (
@@ -117,11 +137,14 @@ export const readProcessSurfaceWindowBounds = (
     readonly controlInstanceId: ControlInstanceId
     readonly systemId: string
     readonly surfaceId: string
+    readonly designLibraryId?: string
   },
   storage: StorageLike | null = browserStorage(),
 ): ProcessSurfaceWindowBounds | null => {
   if (!storage) return null
-  const raw = storage.getItem(windowStorageKeyFor(config))
+  const designLibraryId = config.designLibraryId ?? 'reference'
+  const raw = storage.getItem(windowStorageKeyFor({ ...config, designLibraryId }))
+    ?? storage.getItem(legacyWindowStorageKeyFor(config))
   if (raw === null) return null
   let parsed: unknown
   try {
@@ -137,10 +160,11 @@ export const storeProcessSurfaceWindowBounds = (
     readonly controlInstanceId: ControlInstanceId
     readonly systemId: string
     readonly surfaceId: string
+    readonly designLibraryId?: string
     readonly bounds: ProcessSurfaceWindowBounds
   },
   storage: StorageLike | null = browserStorage(),
 ): void => {
   if (!storage) return
-  storage.setItem(windowStorageKeyFor(config), JSON.stringify(config.bounds))
+  storage.setItem(windowStorageKeyFor({ ...config, designLibraryId: config.designLibraryId ?? 'reference' }), JSON.stringify(config.bounds))
 }

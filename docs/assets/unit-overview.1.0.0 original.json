@@ -1,0 +1,1779 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "penpot",
+  "designLibraryId": "ops-library-a",
+  "designLibraryVersion": "1.0.0",
+  "id": "unit-overview",
+  "title": "PWR Unit Overview",
+  "description": "Information-rich overview display for one pressurized-water-reactor unit.",
+  "designSize": {
+    "width": 1600,
+    "height": 900
+  },
+  "regions": [
+    {
+      "id": "unit-status",
+      "label": "Unit status",
+      "role": "unit-status",
+      "order": 0
+    },
+    {
+      "id": "primary",
+      "label": "Primary system",
+      "role": "primary-system",
+      "order": 1
+    },
+    {
+      "id": "heat-transfer",
+      "label": "Steam generators",
+      "role": "heat-transfer",
+      "order": 2
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary system",
+      "role": "secondary-system",
+      "order": 3
+    },
+    {
+      "id": "support",
+      "label": "Support systems",
+      "role": "support-system",
+      "order": 4
+    },
+    {
+      "id": "alarms",
+      "label": "Alarms",
+      "role": "alarms",
+      "order": 5
+    }
+  ],
+  "lenses": [
+    {
+      "id": "all",
+      "label": "Full overview",
+      "description": "Show the authored overview surface."
+    },
+    {
+      "id": "primary",
+      "label": "Primary coolant",
+      "description": "Project primary coolant components and paths.",
+      "lens": {
+        "mode": "service-layer",
+        "service": "primaryCoolant",
+        "selectedConnectionIds": []
+      }
+    },
+    {
+      "id": "steam",
+      "label": "Steam path",
+      "description": "Project main steam and exhaust paths.",
+      "lens": {
+        "mode": "service-layer",
+        "service": "mainSteam",
+        "selectedConnectionIds": []
+      }
+    },
+    {
+      "id": "feedwater",
+      "label": "Feedwater",
+      "description": "Project feedwater components and paths.",
+      "lens": {
+        "mode": "service-layer",
+        "service": "feedwater",
+        "selectedConnectionIds": []
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "unit-status-banner",
+      "type": "statusBanner",
+      "label": "Unit Status",
+      "region": "unit-status",
+      "componentIds": [],
+      "geometry": {
+        "x": 42,
+        "y": 32,
+        "width": 1516,
+        "height": 72
+      },
+      "binds": [
+        {
+          "key": "thermalPower",
+          "label": "Thermal power",
+          "variablePath": "core.totalThermalPowerMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "electricOutput",
+          "label": "Electric output",
+          "variablePath": "turbine.electricMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "reactivity",
+          "label": "Reactivity",
+          "variablePath": "core.effectiveReactivityPcm",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "pzrPressure",
+          "label": "RCS pressure",
+          "variablePath": "pressurizer.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "cooling",
+          "label": "Core cooling",
+          "variablePath": "core.coreCoolingAvailabilityFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "heatDeficit",
+          "label": "Heat deficit",
+          "variablePath": "core.coreHeatRemovalDeficitMw",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "reactor-vessel",
+      "type": "vessel",
+      "label": "Reactor Vessel",
+      "region": "primary",
+      "role": "reactor-vessel",
+      "componentIds": [
+        "core",
+        "vessel"
+      ],
+      "geometry": {
+        "x": 176,
+        "y": 292,
+        "width": 196,
+        "height": 272
+      },
+      "binds": [
+        {
+          "key": "power",
+          "label": "Core power",
+          "variablePath": "core.totalThermalPowerMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "coolant",
+          "label": "Coolant temp",
+          "variablePath": "vessel.meanPrimaryCoolantTemperatureC",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "inventory",
+          "label": "Inventory",
+          "variablePath": "vessel.primaryCoolantInventoryKg",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "cooling",
+          "label": "Cooling",
+          "variablePath": "core.coreCoolingAvailabilityFraction",
+          "digits": 2,
+          "display": "percent"
+        }
+      ],
+      "ports": [
+        {
+          "name": "hotLegA",
+          "x": 196,
+          "y": 74
+        },
+        {
+          "name": "hotLegB",
+          "x": 196,
+          "y": 116
+        },
+        {
+          "name": "hotLegC",
+          "x": 196,
+          "y": 158
+        },
+        {
+          "name": "hotLegD",
+          "x": 196,
+          "y": 200
+        },
+        {
+          "name": "coldLegA",
+          "x": 0,
+          "y": 72
+        },
+        {
+          "name": "coldLegB",
+          "x": 0,
+          "y": 114
+        },
+        {
+          "name": "coldLegC",
+          "x": 0,
+          "y": 156
+        },
+        {
+          "name": "coldLegD",
+          "x": 0,
+          "y": 198
+        }
+      ]
+    },
+    {
+      "id": "pressurizer",
+      "type": "vessel",
+      "label": "Pressurizer",
+      "region": "primary",
+      "role": "pressurizer",
+      "componentIds": [
+        "pressurizer"
+      ],
+      "geometry": {
+        "x": 196,
+        "y": 138,
+        "width": 152,
+        "height": 126
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Level",
+          "variablePath": "pressurizer.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "pressure",
+          "label": "Pressure",
+          "variablePath": "pressurizer.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "relief",
+          "label": "Relief",
+          "variablePath": "pressurizer.reliefFlowKgPerS",
+          "digits": 1,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "surgeLine",
+          "x": 76,
+          "y": 126
+        }
+      ]
+    },
+    {
+      "id": "sg-a",
+      "type": "heatExchanger",
+      "label": "SG A",
+      "region": "heat-transfer",
+      "role": "steam-generator",
+      "componentIds": [
+        "sgA"
+      ],
+      "geometry": {
+        "x": 464,
+        "y": 232,
+        "width": 208,
+        "height": 364
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Level",
+          "variablePath": "sgA.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "pressure",
+          "label": "P",
+          "variablePath": "sgA.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "steam",
+          "label": "Steam",
+          "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "feedwater",
+          "label": "FW",
+          "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "heat",
+          "label": "Heat",
+          "variablePath": "sgA.heatTransferMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "tubeCoverage",
+          "label": "Tube cov",
+          "variablePath": "sgA.tubeCoverageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "radiation",
+          "label": "Rad",
+          "variablePath": "sgA.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "primaryIn",
+          "x": 0,
+          "y": 104
+        },
+        {
+          "name": "primaryOut",
+          "x": 0,
+          "y": 264
+        },
+        {
+          "name": "steamOut",
+          "x": 113,
+          "y": 0
+        },
+        {
+          "name": "feedwaterIn",
+          "x": 113,
+          "y": 364
+        }
+      ]
+    },
+    {
+      "id": "sg-b",
+      "type": "heatExchanger",
+      "label": "SG B",
+      "region": "heat-transfer",
+      "role": "steam-generator",
+      "componentIds": [
+        "sgB"
+      ],
+      "geometry": {
+        "x": 688,
+        "y": 232,
+        "width": 208,
+        "height": 364
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Level",
+          "variablePath": "sgB.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "pressure",
+          "label": "P",
+          "variablePath": "sgB.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "steam",
+          "label": "Steam",
+          "variablePath": "sg-b-steam-to-msiv-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "feedwater",
+          "label": "FW",
+          "variablePath": "feedwater-control-valve-b-to-sg-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "heat",
+          "label": "Heat",
+          "variablePath": "sgB.heatTransferMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "tubeCoverage",
+          "label": "Tube cov",
+          "variablePath": "sgB.tubeCoverageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "radiation",
+          "label": "Rad",
+          "variablePath": "sgB.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "primaryIn",
+          "x": 0,
+          "y": 104
+        },
+        {
+          "name": "primaryOut",
+          "x": 0,
+          "y": 264
+        },
+        {
+          "name": "steamOut",
+          "x": 113,
+          "y": 0
+        },
+        {
+          "name": "feedwaterIn",
+          "x": 113,
+          "y": 364
+        }
+      ]
+    },
+    {
+      "id": "sg-c",
+      "type": "heatExchanger",
+      "label": "SG C",
+      "region": "heat-transfer",
+      "role": "steam-generator",
+      "componentIds": [
+        "sgC"
+      ],
+      "geometry": {
+        "x": 912,
+        "y": 232,
+        "width": 208,
+        "height": 364
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Level",
+          "variablePath": "sgC.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "pressure",
+          "label": "P",
+          "variablePath": "sgC.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "steam",
+          "label": "Steam",
+          "variablePath": "sg-c-steam-to-msiv-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "feedwater",
+          "label": "FW",
+          "variablePath": "feedwater-control-valve-c-to-sg-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "heat",
+          "label": "Heat",
+          "variablePath": "sgC.heatTransferMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "tubeCoverage",
+          "label": "Tube cov",
+          "variablePath": "sgC.tubeCoverageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "radiation",
+          "label": "Rad",
+          "variablePath": "sgC.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "primaryIn",
+          "x": 0,
+          "y": 104
+        },
+        {
+          "name": "primaryOut",
+          "x": 0,
+          "y": 264
+        },
+        {
+          "name": "steamOut",
+          "x": 113,
+          "y": 0
+        },
+        {
+          "name": "feedwaterIn",
+          "x": 113,
+          "y": 364
+        }
+      ]
+    },
+    {
+      "id": "sg-d",
+      "type": "heatExchanger",
+      "label": "SG D",
+      "region": "heat-transfer",
+      "role": "steam-generator",
+      "componentIds": [
+        "sgD"
+      ],
+      "geometry": {
+        "x": 1136,
+        "y": 232,
+        "width": 208,
+        "height": 364
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Level",
+          "variablePath": "sgD.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "pressure",
+          "label": "P",
+          "variablePath": "sgD.pressureMPa",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "steam",
+          "label": "Steam",
+          "variablePath": "sg-d-steam-to-msiv-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "feedwater",
+          "label": "FW",
+          "variablePath": "feedwater-control-valve-d-to-sg-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "heat",
+          "label": "Heat",
+          "variablePath": "sgD.heatTransferMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "tubeCoverage",
+          "label": "Tube cov",
+          "variablePath": "sgD.tubeCoverageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "radiation",
+          "label": "Rad",
+          "variablePath": "sgD.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "primaryIn",
+          "x": 0,
+          "y": 104
+        },
+        {
+          "name": "primaryOut",
+          "x": 0,
+          "y": 264
+        },
+        {
+          "name": "steamOut",
+          "x": 113,
+          "y": 0
+        },
+        {
+          "name": "feedwaterIn",
+          "x": 113,
+          "y": 364
+        }
+      ]
+    },
+    {
+      "id": "rcp-a",
+      "type": "pump",
+      "label": "RCP A",
+      "region": "primary",
+      "role": "reactor-coolant-pump",
+      "componentIds": [
+        "rcpA"
+      ],
+      "geometry": {
+        "x": 498,
+        "y": 606,
+        "width": 96,
+        "height": 96
+      },
+      "binds": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "variablePath": "rcpA.speedFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "flow",
+          "label": "Loop flow",
+          "variablePath": "rcpA.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "inlet",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "name": "outlet",
+          "x": 0,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "rcp-b",
+      "type": "pump",
+      "label": "RCP B",
+      "region": "primary",
+      "role": "reactor-coolant-pump",
+      "componentIds": [
+        "rcpB"
+      ],
+      "geometry": {
+        "x": 722,
+        "y": 606,
+        "width": 96,
+        "height": 96
+      },
+      "binds": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "variablePath": "rcpB.speedFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "flow",
+          "label": "Loop flow",
+          "variablePath": "rcpB.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "inlet",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "name": "outlet",
+          "x": 0,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "rcp-c",
+      "type": "pump",
+      "label": "RCP C",
+      "region": "primary",
+      "role": "reactor-coolant-pump",
+      "componentIds": [
+        "rcpC"
+      ],
+      "geometry": {
+        "x": 946,
+        "y": 606,
+        "width": 96,
+        "height": 96
+      },
+      "binds": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "variablePath": "rcpC.speedFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "flow",
+          "label": "Loop flow",
+          "variablePath": "rcpC.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "inlet",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "name": "outlet",
+          "x": 0,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "rcp-d",
+      "type": "pump",
+      "label": "RCP D",
+      "region": "primary",
+      "role": "reactor-coolant-pump",
+      "componentIds": [
+        "rcpD"
+      ],
+      "geometry": {
+        "x": 1170,
+        "y": 606,
+        "width": 96,
+        "height": 96
+      },
+      "binds": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "variablePath": "rcpD.speedFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "flow",
+          "label": "Loop flow",
+          "variablePath": "rcpD.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "inlet",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "name": "outlet",
+          "x": 0,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "id": "main-steam-header",
+      "type": "numericReadout",
+      "label": "Main Steam Header",
+      "region": "secondary",
+      "role": "main-steam-header",
+      "componentIds": [],
+      "geometry": {
+        "x": 544,
+        "y": 154,
+        "width": 760,
+        "height": 58
+      },
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Header flow",
+          "variablePath": "main-steam-header-to-turbine-stop-valve.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "inA",
+          "x": 98,
+          "y": 58
+        },
+        {
+          "name": "inB",
+          "x": 286,
+          "y": 58
+        },
+        {
+          "name": "inC",
+          "x": 474,
+          "y": 58
+        },
+        {
+          "name": "inD",
+          "x": 662,
+          "y": 58
+        },
+        {
+          "name": "outlet",
+          "x": 760,
+          "y": 29
+        }
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "pump",
+      "label": "Turbine Generator",
+      "region": "secondary",
+      "role": "turbine-generator",
+      "componentIds": [
+        "turbine"
+      ],
+      "geometry": {
+        "x": 1372,
+        "y": 298,
+        "width": 118,
+        "height": 118
+      },
+      "binds": [
+        {
+          "key": "output",
+          "label": "Output",
+          "variablePath": "turbine.electricMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "steam",
+          "label": "Steam use",
+          "variablePath": "turbine.steamFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "availability",
+          "label": "Steam avail",
+          "variablePath": "turbine.steamAvailabilityFraction",
+          "digits": 2,
+          "display": "percent"
+        }
+      ],
+      "ports": [
+        {
+          "name": "steamIn",
+          "x": 0,
+          "y": 60
+        },
+        {
+          "name": "exhaust",
+          "x": 59,
+          "y": 118
+        }
+      ]
+    },
+    {
+      "id": "condenser",
+      "type": "vessel",
+      "label": "Condenser",
+      "region": "secondary",
+      "role": "condenser",
+      "componentIds": [
+        "condenser"
+      ],
+      "geometry": {
+        "x": 1324,
+        "y": 566,
+        "width": 214,
+        "height": 132
+      },
+      "binds": [
+        {
+          "key": "level",
+          "label": "Hotwell",
+          "variablePath": "condenser.condensateLevelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "backPressure",
+          "label": "Backpressure",
+          "variablePath": "condenser.backPressurePa",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "heatRejected",
+          "label": "Heat rejected",
+          "variablePath": "condenser.heatRejectedMw",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "cooling",
+          "label": "CW avail",
+          "variablePath": "condenser.coolingWaterAvailabilityFraction",
+          "digits": 2,
+          "display": "percent"
+        }
+      ],
+      "ports": [
+        {
+          "name": "steamIn",
+          "x": 107,
+          "y": 0
+        },
+        {
+          "name": "condensateOut",
+          "x": 28,
+          "y": 132
+        }
+      ]
+    },
+    {
+      "id": "feedwater-header",
+      "type": "numericReadout",
+      "label": "Feedwater Header",
+      "region": "support",
+      "role": "feedwater-header",
+      "componentIds": [
+        "feedwaterTank",
+        "feedwaterHeader"
+      ],
+      "geometry": {
+        "x": 544,
+        "y": 738,
+        "width": 760,
+        "height": 58
+      },
+      "binds": [
+        {
+          "key": "tankLevel",
+          "label": "Tank",
+          "variablePath": "feedwaterTank.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "availableFlow",
+          "label": "Available",
+          "variablePath": "feedwaterTank.availableOutletFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        },
+        {
+          "key": "auxTank",
+          "label": "AFW tank",
+          "variablePath": "auxFeedwaterTank.levelPercent",
+          "digits": 0,
+          "display": "percent"
+        },
+        {
+          "key": "auxAvailable",
+          "label": "AFW avail",
+          "variablePath": "auxFeedwaterTank.availableOutletFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "ports": [
+        {
+          "name": "outA",
+          "x": 98,
+          "y": 0
+        },
+        {
+          "name": "outB",
+          "x": 286,
+          "y": 0
+        },
+        {
+          "name": "outC",
+          "x": 474,
+          "y": 0
+        },
+        {
+          "name": "outD",
+          "x": 662,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "type": "numericReadout",
+      "label": "Safety Buses",
+      "region": "support",
+      "role": "electrical",
+      "componentIds": [],
+      "geometry": {
+        "x": 1324,
+        "y": 730,
+        "width": 214,
+        "height": 66
+      },
+      "binds": [
+        {
+          "key": "busA",
+          "label": "Bus A",
+          "variablePath": "safetyBusA.voltageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "busB",
+          "label": "Bus B",
+          "variablePath": "safetyBusB.voltageFraction",
+          "digits": 2,
+          "display": "percent"
+        },
+        {
+          "key": "loadA",
+          "label": "Load A",
+          "variablePath": "safetyBusA.servedLoadMw",
+          "digits": 1,
+          "display": "number"
+        },
+        {
+          "key": "loadB",
+          "label": "Load B",
+          "variablePath": "safetyBusB.servedLoadMw",
+          "digits": 1,
+          "display": "number"
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "alarm-strip",
+      "type": "alarmStrip",
+      "label": "Alarm Focus",
+      "region": "alarms",
+      "componentIds": [],
+      "geometry": {
+        "x": 42,
+        "y": 822,
+        "width": 1516,
+        "height": 54
+      },
+      "binds": [
+        {
+          "key": "containmentPressure",
+          "label": "Containment",
+          "variablePath": "containment.pressureMPa",
+          "digits": 3,
+          "display": "number"
+        },
+        {
+          "key": "sgARadiation",
+          "label": "SG A rad",
+          "variablePath": "sgA.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "sgBRadiation",
+          "label": "SG B rad",
+          "variablePath": "sgB.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "sgCRadiation",
+          "label": "SG C rad",
+          "variablePath": "sgC.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        },
+        {
+          "key": "sgDRadiation",
+          "label": "SG D rad",
+          "variablePath": "sgD.secondaryRadiationMSvPerH",
+          "digits": 2,
+          "display": "number"
+        }
+      ],
+      "ports": []
+    }
+  ],
+  "paths": [
+    {
+      "id": "primary-hot-leg-a",
+      "label": "Loop A hot leg",
+      "connectionId": "rcs-hot-leg-a",
+      "fromWidgetId": "reactor-vessel",
+      "fromPortName": "hotLegA",
+      "toWidgetId": "sg-a",
+      "toPortName": "primaryIn",
+      "waypoints": [
+        {
+          "x": 430,
+          "y": 366
+        },
+        {
+          "x": 430,
+          "y": 336
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Hot-leg flow",
+          "variablePath": "rcs-hot-leg-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-cold-leg-a",
+      "label": "Loop A cold leg",
+      "connectionId": "rcs-cold-leg-a",
+      "fromWidgetId": "sg-a",
+      "fromPortName": "primaryOut",
+      "toWidgetId": "rcp-a",
+      "toPortName": "inlet",
+      "waypoints": [
+        {
+          "x": 464,
+          "y": 566
+        },
+        {
+          "x": 546,
+          "y": 566
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Cold-leg flow",
+          "variablePath": "rcs-cold-leg-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "rcp-a-to-core",
+      "label": "Loop A pump discharge",
+      "connectionId": "rcp-a-to-core",
+      "fromWidgetId": "rcp-a",
+      "fromPortName": "outlet",
+      "toWidgetId": "reactor-vessel",
+      "toPortName": "coldLegA",
+      "waypoints": [
+        {
+          "x": 528,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 364
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Pump flow",
+          "variablePath": "rcpA.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-hot-leg-b",
+      "label": "Loop B hot leg",
+      "connectionId": "rcs-hot-leg-b",
+      "fromWidgetId": "reactor-vessel",
+      "fromPortName": "hotLegB",
+      "toWidgetId": "sg-b",
+      "toPortName": "primaryIn",
+      "waypoints": [
+        {
+          "x": 430,
+          "y": 408
+        },
+        {
+          "x": 430,
+          "y": 336
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Hot-leg flow",
+          "variablePath": "rcs-hot-leg-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-cold-leg-b",
+      "label": "Loop B cold leg",
+      "connectionId": "rcs-cold-leg-b",
+      "fromWidgetId": "sg-b",
+      "fromPortName": "primaryOut",
+      "toWidgetId": "rcp-b",
+      "toPortName": "inlet",
+      "waypoints": [
+        {
+          "x": 688,
+          "y": 566
+        },
+        {
+          "x": 770,
+          "y": 566
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Cold-leg flow",
+          "variablePath": "rcs-cold-leg-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "rcp-b-to-core",
+      "label": "Loop B pump discharge",
+      "connectionId": "rcp-b-to-core",
+      "fromWidgetId": "rcp-b",
+      "fromPortName": "outlet",
+      "toWidgetId": "reactor-vessel",
+      "toPortName": "coldLegB",
+      "waypoints": [
+        {
+          "x": 752,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 406
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Pump flow",
+          "variablePath": "rcpB.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-hot-leg-c",
+      "label": "Loop C hot leg",
+      "connectionId": "rcs-hot-leg-c",
+      "fromWidgetId": "reactor-vessel",
+      "fromPortName": "hotLegC",
+      "toWidgetId": "sg-c",
+      "toPortName": "primaryIn",
+      "waypoints": [
+        {
+          "x": 430,
+          "y": 450
+        },
+        {
+          "x": 430,
+          "y": 336
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Hot-leg flow",
+          "variablePath": "rcs-hot-leg-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-cold-leg-c",
+      "label": "Loop C cold leg",
+      "connectionId": "rcs-cold-leg-c",
+      "fromWidgetId": "sg-c",
+      "fromPortName": "primaryOut",
+      "toWidgetId": "rcp-c",
+      "toPortName": "inlet",
+      "waypoints": [
+        {
+          "x": 912,
+          "y": 566
+        },
+        {
+          "x": 994,
+          "y": 566
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Cold-leg flow",
+          "variablePath": "rcs-cold-leg-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "rcp-c-to-core",
+      "label": "Loop C pump discharge",
+      "connectionId": "rcp-c-to-core",
+      "fromWidgetId": "rcp-c",
+      "fromPortName": "outlet",
+      "toWidgetId": "reactor-vessel",
+      "toPortName": "coldLegC",
+      "waypoints": [
+        {
+          "x": 976,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 448
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Pump flow",
+          "variablePath": "rcpC.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-hot-leg-d",
+      "label": "Loop D hot leg",
+      "connectionId": "rcs-hot-leg-d",
+      "fromWidgetId": "reactor-vessel",
+      "fromPortName": "hotLegD",
+      "toWidgetId": "sg-d",
+      "toPortName": "primaryIn",
+      "waypoints": [
+        {
+          "x": 430,
+          "y": 492
+        },
+        {
+          "x": 430,
+          "y": 336
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Hot-leg flow",
+          "variablePath": "rcs-hot-leg-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "primary-cold-leg-d",
+      "label": "Loop D cold leg",
+      "connectionId": "rcs-cold-leg-d",
+      "fromWidgetId": "sg-d",
+      "fromPortName": "primaryOut",
+      "toWidgetId": "rcp-d",
+      "toPortName": "inlet",
+      "waypoints": [
+        {
+          "x": 1136,
+          "y": 566
+        },
+        {
+          "x": 1218,
+          "y": 566
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Cold-leg flow",
+          "variablePath": "rcs-cold-leg-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "rcp-d-to-core",
+      "label": "Loop D pump discharge",
+      "connectionId": "rcp-d-to-core",
+      "fromWidgetId": "rcp-d",
+      "fromPortName": "outlet",
+      "toWidgetId": "reactor-vessel",
+      "toPortName": "coldLegD",
+      "waypoints": [
+        {
+          "x": 1200,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 726
+        },
+        {
+          "x": 142,
+          "y": 490
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Pump flow",
+          "variablePath": "rcpD.loopFlowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "primary"
+    },
+    {
+      "id": "steam-a-to-header",
+      "label": "SG A steam",
+      "connectionId": "sg-a-steam-to-msiv-a",
+      "fromWidgetId": "sg-a",
+      "fromPortName": "steamOut",
+      "toWidgetId": "main-steam-header",
+      "toPortName": "inA",
+      "waypoints": [
+        {
+          "x": 577,
+          "y": 212
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Steam flow",
+          "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    },
+    {
+      "id": "feedwater-to-sg-a",
+      "label": "SG A feedwater",
+      "connectionId": "feedwater-control-valve-a-to-sg-a",
+      "fromWidgetId": "feedwater-header",
+      "fromPortName": "outA",
+      "toWidgetId": "sg-a",
+      "toPortName": "feedwaterIn",
+      "waypoints": [
+        {
+          "x": 577,
+          "y": 738
+        },
+        {
+          "x": 577,
+          "y": 700
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Feedwater flow",
+          "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "feedwater"
+    },
+    {
+      "id": "steam-b-to-header",
+      "label": "SG B steam",
+      "connectionId": "sg-b-steam-to-msiv-b",
+      "fromWidgetId": "sg-b",
+      "fromPortName": "steamOut",
+      "toWidgetId": "main-steam-header",
+      "toPortName": "inB",
+      "waypoints": [
+        {
+          "x": 801,
+          "y": 212
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Steam flow",
+          "variablePath": "sg-b-steam-to-msiv-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    },
+    {
+      "id": "feedwater-to-sg-b",
+      "label": "SG B feedwater",
+      "connectionId": "feedwater-control-valve-b-to-sg-b",
+      "fromWidgetId": "feedwater-header",
+      "fromPortName": "outB",
+      "toWidgetId": "sg-b",
+      "toPortName": "feedwaterIn",
+      "waypoints": [
+        {
+          "x": 801,
+          "y": 738
+        },
+        {
+          "x": 801,
+          "y": 700
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Feedwater flow",
+          "variablePath": "feedwater-control-valve-b-to-sg-b.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "feedwater"
+    },
+    {
+      "id": "steam-c-to-header",
+      "label": "SG C steam",
+      "connectionId": "sg-c-steam-to-msiv-c",
+      "fromWidgetId": "sg-c",
+      "fromPortName": "steamOut",
+      "toWidgetId": "main-steam-header",
+      "toPortName": "inC",
+      "waypoints": [
+        {
+          "x": 1025,
+          "y": 212
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Steam flow",
+          "variablePath": "sg-c-steam-to-msiv-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    },
+    {
+      "id": "feedwater-to-sg-c",
+      "label": "SG C feedwater",
+      "connectionId": "feedwater-control-valve-c-to-sg-c",
+      "fromWidgetId": "feedwater-header",
+      "fromPortName": "outC",
+      "toWidgetId": "sg-c",
+      "toPortName": "feedwaterIn",
+      "waypoints": [
+        {
+          "x": 1025,
+          "y": 738
+        },
+        {
+          "x": 1025,
+          "y": 700
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Feedwater flow",
+          "variablePath": "feedwater-control-valve-c-to-sg-c.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "feedwater"
+    },
+    {
+      "id": "steam-d-to-header",
+      "label": "SG D steam",
+      "connectionId": "sg-d-steam-to-msiv-d",
+      "fromWidgetId": "sg-d",
+      "fromPortName": "steamOut",
+      "toWidgetId": "main-steam-header",
+      "toPortName": "inD",
+      "waypoints": [
+        {
+          "x": 1249,
+          "y": 212
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Steam flow",
+          "variablePath": "sg-d-steam-to-msiv-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    },
+    {
+      "id": "feedwater-to-sg-d",
+      "label": "SG D feedwater",
+      "connectionId": "feedwater-control-valve-d-to-sg-d",
+      "fromWidgetId": "feedwater-header",
+      "fromPortName": "outD",
+      "toWidgetId": "sg-d",
+      "toPortName": "feedwaterIn",
+      "waypoints": [
+        {
+          "x": 1249,
+          "y": 738
+        },
+        {
+          "x": 1249,
+          "y": 700
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Feedwater flow",
+          "variablePath": "feedwater-control-valve-d-to-sg-d.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "feedwater"
+    },
+    {
+      "id": "main-steam-to-turbine",
+      "label": "Main steam to turbine",
+      "connectionId": "main-steam-header-to-turbine-stop-valve",
+      "fromWidgetId": "main-steam-header",
+      "fromPortName": "outlet",
+      "toWidgetId": "turbine",
+      "toPortName": "steamIn",
+      "waypoints": [
+        {
+          "x": 1350,
+          "y": 183
+        },
+        {
+          "x": 1350,
+          "y": 358
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Header flow",
+          "variablePath": "main-steam-header-to-turbine-stop-valve.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    },
+    {
+      "id": "turbine-exhaust-to-condenser",
+      "label": "Turbine exhaust",
+      "connectionId": "turbine-exhaust-to-condenser",
+      "fromWidgetId": "turbine",
+      "fromPortName": "exhaust",
+      "toWidgetId": "condenser",
+      "toPortName": "steamIn",
+      "waypoints": [
+        {
+          "x": 1431,
+          "y": 486
+        },
+        {
+          "x": 1431,
+          "y": 520
+        }
+      ],
+      "binds": [
+        {
+          "key": "flow",
+          "label": "Exhaust flow",
+          "variablePath": "turbine-exhaust-to-condenser.flowKgPerS",
+          "digits": 0,
+          "display": "number"
+        }
+      ],
+      "service": "steam"
+    }
+  ]
+}

@@ -10,6 +10,11 @@ import type { ProcessPlantSystemRuntime } from '../system-runtime.ts'
 import type { ProcessPlantVariableHandle } from '../runtime/variable-table.ts'
 import { requireSystem, success } from './common.ts'
 import { compileProcessSurface } from '../surfaces/compiler.ts'
+import {
+  listProcessSurfaceDesignLibraries,
+  resolveProcessSurfaceDefinitionForLibrary,
+  resolveProcessSurfaceDefinitionForLibraryWithRevision,
+} from '../surfaces/design-sources/registry.ts'
 import { processPlantReferenceSurfaces } from '../surfaces/reference-unit-overview.ts'
 import {
   processSurfaceGraphLensSchema,
@@ -22,6 +27,7 @@ import { projectCompiledProcessSurface } from '../surfaces/projection.ts'
 const surfaceQuerySchema = z.object({
   systemId: idSchema,
   surfaceId: idSchema,
+  designLibraryId: idSchema.optional(),
 })
 
 const graphLensQuerySchema = surfaceQuerySchema.extend({
@@ -35,12 +41,6 @@ export const processPlantSurfaceQueryKinds = [
   'process-plant.surface.project',
 ] as const
 
-const surfaceFor = (surfaceId: string) => {
-  const surface = processPlantReferenceSurfaces.find(candidate => candidate.id === surfaceId)
-  if (!surface) throw new Error(`process plant surface not found: ${surfaceId}`)
-  return surface
-}
-
 interface CompiledSurfaceRuntimePlan {
   readonly surface: CompiledProcessSurface
   readonly bindings: ReadonlyMap<VariablePath, ProcessSurfaceBinding>
@@ -52,18 +52,27 @@ const compiledSurfaceCache = new WeakMap<ProcessPlantSystemRuntime, Map<string, 
 const compiledSurfaceFor = (
   system: ProcessPlantSystemRuntime,
   surfaceId: string,
+  designLibraryId: string,
 ): CompiledSurfaceRuntimePlan => {
+  const graphRevision = `${system.system.graph.specId}:${system.system.graph.components.length}:${system.system.graph.links.length}:${system.system.graph.variables.length}`
+  const resolved = resolveProcessSurfaceDefinitionForLibraryWithRevision({
+    graph: system.system.graph,
+    surfaceId,
+    designLibraryId,
+  })
+  const cacheKey = `${surfaceId}:${designLibraryId}:${resolved.revisionToken}:${graphRevision}`
   const existingCache = compiledSurfaceCache.get(system)
-  const existingPlan = existingCache?.get(surfaceId)
+  const existingPlan = existingCache?.get(cacheKey)
   if (existingPlan) return existingPlan
-  const surface = compileProcessSurface({ definition: surfaceFor(surfaceId), graph: system.system.graph })
+  const definition = resolved.definition
+  const surface = compileProcessSurface({ definition, graph: system.system.graph })
   const plan = {
     surface,
     bindings: bindingByPath(surface),
     bindingHandles: surface.bindingPaths.map(path => system.runtime.resolveVariableHandle(path)),
   } satisfies CompiledSurfaceRuntimePlan
   const cache = existingCache ?? new Map<string, CompiledSurfaceRuntimePlan>()
-  cache.set(surfaceId, plan)
+  cache.set(cacheKey, plan)
   if (!existingCache) compiledSurfaceCache.set(system, cache)
   return plan
 }
@@ -113,22 +122,37 @@ export const answerProcessPlantSurfaceQuery = (config: {
   if (config.request.kind === 'process-plant.surfaces.list') {
     const payload = z.object({ systemId: idSchema }).parse(config.request.payload)
     const system = requireSystem(config.systems, payload.systemId)
+    const defaultLibraryId = 'reference'
     return success(config.request, {
       systemId: system.system.id,
-      surfaces: processPlantReferenceSurfaces.map(surface => ({
-        id: surface.id,
-        title: surface.title,
-        description: surface.description,
-        lenses: surface.lenses,
-      })),
+      designLibraries: listProcessSurfaceDesignLibraries(),
+      defaultDesignLibraryId: defaultLibraryId,
+      surfaces: processPlantReferenceSurfaces.map(surface => {
+        const definition = resolveProcessSurfaceDefinitionForLibrary({
+          graph: system.system.graph,
+          surfaceId: surface.id,
+          designLibraryId: defaultLibraryId,
+        })
+        return {
+          id: definition.id,
+          title: definition.title,
+          description: definition.description,
+          lenses: definition.lenses,
+        }
+      }),
     }, config.at)
   }
   const payload = surfaceQuerySchema.parse(config.request.payload)
   const system = requireSystem(config.systems, payload.systemId)
-  const plan = compiledSurfaceFor(system, payload.surfaceId)
+  const designLibraryId = payload.designLibraryId ?? 'reference'
+  const plan = compiledSurfaceFor(system, payload.surfaceId, designLibraryId)
   const surface = plan.surface
   if (config.request.kind === 'process-plant.surface.read') {
-    return success(config.request, { systemId: system.system.id, surface }, config.at)
+    return success(config.request, {
+      systemId: system.system.id,
+      designLibraryId,
+      surface,
+    }, config.at)
   }
   if (config.request.kind === 'process-plant.surface.project') {
     const projectPayload = graphLensQuerySchema.parse(config.request.payload)
@@ -142,6 +166,7 @@ export const answerProcessPlantSurfaceQuery = (config: {
     })
     return success(config.request, {
       systemId: system.system.id,
+      designLibraryId,
       surfaceId: surface.id,
       graphProjection: {
         componentIds: graphProjection.componentIds,
@@ -158,6 +183,7 @@ export const answerProcessPlantSurfaceQuery = (config: {
   }
   return success(config.request, {
     systemId: system.system.id,
+    designLibraryId,
     surfaceId: surface.id,
     values: snapshotValuesFor(system, plan),
   }, config.at)

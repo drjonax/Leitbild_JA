@@ -26,6 +26,7 @@
     readonly selectObject: (object: OperationalObject) => void
     readonly deleteObject: (object: OperationalObject) => Promise<void>
     readonly openProcessSurface?: (object: OperationalObject) => void
+    readonly canOpenProcessSurface?: (object: OperationalObject) => boolean
   }
 
   let {
@@ -45,6 +46,7 @@
     selectObject,
     deleteObject,
     openProcessSurface,
+    canOpenProcessSurface,
   }: Props = $props()
 </script>
 
@@ -101,6 +103,7 @@
         {selectObject}
         {deleteObject}
         {openProcessSurface}
+        {canOpenProcessSurface}
       />
     {/each}
   {/if}

@@ -1,0 +1,310 @@
+Process plant widget catalog
+Graph ref: process-plant.pressurized-water-reactor.v1
+Spec id:   process-plant.pressurized-water-reactor.v1
+Title:     Pressurized Water Reactor
+Generated: 2026-06-01T14:44:45.940Z
+
+Widget types (9):
+  alarmStrip
+  heatExchanger
+  label
+  numericReadout
+  pump
+  statusBanner
+  trendMini
+  valve
+  vessel
+
+Allowed region roles (6):
+  alarms
+  heat-transfer
+  primary-system
+  secondary-system
+  support-system
+  unit-status
+
+Design libraries (1):
+  reference
+
+Suggested widget ids by component id (67):
+  auxFeedwaterHeader -> auxfeedwaterheader
+  auxFeedwaterPumpMotor -> auxfeedwaterpumpmotor
+  auxFeedwaterPumpTurbine -> auxfeedwaterpumpturbine
+  auxFeedwaterTank -> auxfeedwatertank
+  auxFeedwaterValveA -> auxfeedwatervalvea
+  auxFeedwaterValveB -> auxfeedwatervalveb
+  auxFeedwaterValveC -> auxfeedwatervalvec
+  auxFeedwaterValveD -> auxfeedwatervalved
+  chargingPump -> chargingpump
+  circulatingWaterPump -> circulatingwaterpump
+  condensatePumpA -> condensatepumpa
+  condensatePumpB -> condensatepumpb
+  condenser -> condenser
+  containment -> containment
+  coolingWaterDischarge -> coolingwaterdischarge
+  core -> core
+  dcInverterA -> dcinvertera
+  dcInverterB -> dcinverterb
+  dieselBreakerA -> dieselbreakera
+  dieselBreakerB -> dieselbreakerb
+  dieselGeneratorA -> dieselgeneratora
+  dieselGeneratorB -> dieselgeneratorb
+  feedwaterControlValveA -> feedwatercontrolvalvea
+  feedwaterControlValveB -> feedwatercontrolvalveb
+  feedwaterControlValveC -> feedwatercontrolvalvec
+  feedwaterControlValveD -> feedwatercontrolvalved
+  feedwaterHeader -> feedwaterheader
+  feedwaterTank -> feedwatertank
+  letdownValve -> letdownvalve
+  mainFeedwaterPumpA -> mainfeedwaterpumpa
+  mainFeedwaterPumpB -> mainfeedwaterpumpb
+  mainSteamHeader -> mainsteamheader
+  mainSteamIsolationValveA -> mainsteamisolationvalvea
+  mainSteamIsolationValveB -> mainsteamisolationvalveb
+  mainSteamIsolationValveC -> mainsteamisolationvalvec
+  mainSteamIsolationValveD -> mainsteamisolationvalved
+  mainSteamSafetyValve -> mainsteamsafetyvalve
+  offsiteBreakerA -> offsitebreakera
+  offsiteBreakerB -> offsitebreakerb
+  offsiteGrid -> offsitegrid
+  plantControlsLoadA -> plantcontrolsloada
+  plantControlsLoadB -> plantcontrolsloadb
+  pressurizer -> pressurizer
+  pressurizerReliefTank -> pressurizerrelieftank
+  pressurizerReliefValve -> pressurizerreliefvalve
+  rcpA -> rcpa
+  rcpB -> rcpb
+  rcpC -> rcpc
+  rcpD -> rcpd
+  safetyAccumulatorA -> safetyaccumulatora
+  safetyAccumulatorB -> safetyaccumulatorb
+  safetyAccumulatorC -> safetyaccumulatorc
+  safetyAccumulatorD -> safetyaccumulatord
+  safetyBusA -> safetybusa
+  safetyBusB -> safetybusb
+  sgA -> sga
+  sgB -> sgb
+  sgC -> sgc
+  sgD -> sgd
+  turbine -> turbine
+  turbineStopValve -> turbinestopvalve
+  ultimateHeatSink -> ultimateheatsink
+  unitAuxTransformer -> unitauxtransformer
+  vessel -> vessel
+  vitalBatteryA -> vitalbatterya
+  vitalBatteryB -> vitalbatteryb
+  volumeControlTank -> volumecontroltank
+
+Surface: unit-overview (reference)
+Title:   PWR Unit Overview
+Widgets (17):
+  alarm-strip
+    type: alarmStrip
+    label: Alarm Focus
+    region: alarms
+    binds:
+      containmentPressure: containment.pressureMPa
+      sgARadiation: sgA.secondaryRadiationMSvPerH
+      sgBRadiation: sgB.secondaryRadiationMSvPerH
+      sgCRadiation: sgC.secondaryRadiationMSvPerH
+      sgDRadiation: sgD.secondaryRadiationMSvPerH
+  condenser
+    type: vessel
+    label: Condenser
+    region: secondary
+    role: condenser
+    componentIds: condenser
+    deterministicWidgetId: condenser-condenser
+    ports: condensateOut, steamIn
+    binds:
+      backPressure: condenser.backPressurePa
+      cooling: condenser.coolingWaterAvailabilityFraction
+      heatRejected: condenser.heatRejectedMw
+      level: condenser.condensateLevelPercent
+  electrical
+    type: numericReadout
+    label: Safety Buses
+    region: support
+    role: electrical
+    binds:
+      busA: safetyBusA.voltageFraction
+      busB: safetyBusB.voltageFraction
+      loadA: safetyBusA.servedLoadMw
+      loadB: safetyBusB.servedLoadMw
+  feedwater-header
+    type: numericReadout
+    label: Feedwater Header
+    region: support
+    role: feedwater-header
+    componentIds: feedwaterTank, feedwaterHeader
+    deterministicWidgetId: feedwatertank-feedwaterheader-feedwater-header
+    ports: outA, outB, outC, outD
+    binds:
+      auxAvailable: auxFeedwaterTank.availableOutletFlowKgPerS
+      auxTank: auxFeedwaterTank.levelPercent
+      availableFlow: feedwaterTank.availableOutletFlowKgPerS
+      tankLevel: feedwaterTank.levelPercent
+  main-steam-header
+    type: numericReadout
+    label: Main Steam Header
+    region: secondary
+    role: main-steam-header
+    ports: inA, inB, inC, inD, outlet
+    binds:
+      flow: main-steam-header-to-turbine-stop-valve.flowKgPerS
+  pressurizer
+    type: vessel
+    label: Pressurizer
+    region: primary
+    role: pressurizer
+    componentIds: pressurizer
+    deterministicWidgetId: pressurizer-pressurizer
+    ports: surgeLine
+    binds:
+      level: pressurizer.levelPercent
+      pressure: pressurizer.pressureMPa
+      relief: pressurizer.reliefFlowKgPerS
+  rcp-a
+    type: pump
+    label: RCP A
+    region: primary
+    role: reactor-coolant-pump
+    componentIds: rcpA
+    deterministicWidgetId: rcpa-reactor-coolant-pump
+    ports: inlet, outlet
+    binds:
+      flow: rcpA.loopFlowKgPerS
+      speed: rcpA.speedFraction
+  rcp-b
+    type: pump
+    label: RCP B
+    region: primary
+    role: reactor-coolant-pump
+    componentIds: rcpB
+    deterministicWidgetId: rcpb-reactor-coolant-pump
+    ports: inlet, outlet
+    binds:
+      flow: rcpB.loopFlowKgPerS
+      speed: rcpB.speedFraction
+  rcp-c
+    type: pump
+    label: RCP C
+    region: primary
+    role: reactor-coolant-pump
+    componentIds: rcpC
+    deterministicWidgetId: rcpc-reactor-coolant-pump
+    ports: inlet, outlet
+    binds:
+      flow: rcpC.loopFlowKgPerS
+      speed: rcpC.speedFraction
+  rcp-d
+    type: pump
+    label: RCP D
+    region: primary
+    role: reactor-coolant-pump
+    componentIds: rcpD
+    deterministicWidgetId: rcpd-reactor-coolant-pump
+    ports: inlet, outlet
+    binds:
+      flow: rcpD.loopFlowKgPerS
+      speed: rcpD.speedFraction
+  reactor-vessel
+    type: vessel
+    label: Reactor Vessel
+    region: primary
+    role: reactor-vessel
+    componentIds: core, vessel
+    deterministicWidgetId: core-vessel-reactor-vessel
+    ports: coldLegA, coldLegB, coldLegC, coldLegD, hotLegA, hotLegB, hotLegC, hotLegD
+    binds:
+      coolant: vessel.meanPrimaryCoolantTemperatureC
+      cooling: core.coreCoolingAvailabilityFraction
+      inventory: vessel.primaryCoolantInventoryKg
+      power: core.totalThermalPowerMw
+  sg-a
+    type: heatExchanger
+    label: SG A
+    region: heat-transfer
+    role: steam-generator
+    componentIds: sgA
+    deterministicWidgetId: sga-steam-generator
+    ports: feedwaterIn, primaryIn, primaryOut, steamOut
+    binds:
+      feedwater: feedwater-control-valve-a-to-sg-a.flowKgPerS
+      heat: sgA.heatTransferMw
+      level: sgA.levelPercent
+      pressure: sgA.pressureMPa
+      radiation: sgA.secondaryRadiationMSvPerH
+      steam: sg-a-steam-to-msiv-a.flowKgPerS
+      tubeCoverage: sgA.tubeCoverageFraction
+  sg-b
+    type: heatExchanger
+    label: SG B
+    region: heat-transfer
+    role: steam-generator
+    componentIds: sgB
+    deterministicWidgetId: sgb-steam-generator
+    ports: feedwaterIn, primaryIn, primaryOut, steamOut
+    binds:
+      feedwater: feedwater-control-valve-b-to-sg-b.flowKgPerS
+      heat: sgB.heatTransferMw
+      level: sgB.levelPercent
+      pressure: sgB.pressureMPa
+      radiation: sgB.secondaryRadiationMSvPerH
+      steam: sg-b-steam-to-msiv-b.flowKgPerS
+      tubeCoverage: sgB.tubeCoverageFraction
+  sg-c
+    type: heatExchanger
+    label: SG C
+    region: heat-transfer
+    role: steam-generator
+    componentIds: sgC
+    deterministicWidgetId: sgc-steam-generator
+    ports: feedwaterIn, primaryIn, primaryOut, steamOut
+    binds:
+      feedwater: feedwater-control-valve-c-to-sg-c.flowKgPerS
+      heat: sgC.heatTransferMw
+      level: sgC.levelPercent
+      pressure: sgC.pressureMPa
+      radiation: sgC.secondaryRadiationMSvPerH
+      steam: sg-c-steam-to-msiv-c.flowKgPerS
+      tubeCoverage: sgC.tubeCoverageFraction
+  sg-d
+    type: heatExchanger
+    label: SG D
+    region: heat-transfer
+    role: steam-generator
+    componentIds: sgD
+    deterministicWidgetId: sgd-steam-generator
+    ports: feedwaterIn, primaryIn, primaryOut, steamOut
+    binds:
+      feedwater: feedwater-control-valve-d-to-sg-d.flowKgPerS
+      heat: sgD.heatTransferMw
+      level: sgD.levelPercent
+      pressure: sgD.pressureMPa
+      radiation: sgD.secondaryRadiationMSvPerH
+      steam: sg-d-steam-to-msiv-d.flowKgPerS
+      tubeCoverage: sgD.tubeCoverageFraction
+  turbine
+    type: pump
+    label: Turbine Generator
+    region: secondary
+    role: turbine-generator
+    componentIds: turbine
+    deterministicWidgetId: turbine-turbine-generator
+    ports: exhaust, steamIn
+    binds:
+      availability: turbine.steamAvailabilityFraction
+      output: turbine.electricMw
+      steam: turbine.steamFlowKgPerS
+  unit-status-banner
+    type: statusBanner
+    label: Unit Status
+    region: unit-status
+    binds:
+      cooling: core.coreCoolingAvailabilityFraction
+      electricOutput: turbine.electricMw
+      heatDeficit: core.coreHeatRemovalDeficitMw
+      pzrPressure: pressurizer.pressureMPa
+      reactivity: core.effectiveReactivityPcm
+      thermalPower: core.totalThermalPowerMw

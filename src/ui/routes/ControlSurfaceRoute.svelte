@@ -298,8 +298,8 @@
   const preloadOptionalUiAfterReady = (): void => {
     if (postReadyPreloadStarted) return
     if (mapVisible && !mapReady) return
-    const scenario = scenarioDefinition
-    if (!scenario?.packs.includes('process-plant')) return
+    const capabilities = activePack?.displayCapabilities ?? []
+    if (!capabilities.some(capability => capability.preloadPriority === 'after-ready')) return
     postReadyPreloadStarted = true
     runWhenIdle(() => {
       void (async (): Promise<void> => {
@@ -430,8 +430,14 @@
   }
 
   const openProcessSurface = (object: OperationalObject): void => {
+    if (!(canOpenProcessSurface(object))) return
     processSurfaceObject = object
     void loadProcessSurfaceModal()
+  }
+
+  const canOpenProcessSurface = (object: OperationalObject): boolean => {
+    const displays = activePack?.displaysForObject?.(object, { objects }) ?? []
+    return displays.some(display => display.capabilityId === 'process-plant.surface')
   }
 
   const closeProcessSurface = (): void => {
@@ -853,6 +859,7 @@
         {selectObject}
         {deleteObject}
         {openProcessSurface}
+        {canOpenProcessSurface}
         beginPlacement={placement.begin}
         cancelPlacement={placement.cancel}
         {openStatusModal}

@@ -1,0 +1,240 @@
+{
+    "schemaVersion": 1,
+    "sourceKind": "penpot",
+    "designLibraryId": "ops-library-a",
+    "designLibraryVersion": "1.0.0",
+    "id": "unit-overview",
+    "title": "PWR Unit Overview",
+    "description": "Information-rich overview display for one pressurized-water-reactor unit.",
+    "designSize": {
+      "width": 1600,
+      "height": 900
+    },
+    "regions": [
+      {
+        "id": "alarms",
+        "label": "Alarms",
+        "role": "alarms",
+        "order": 5
+      },
+      {
+        "id": "heat-transfer",
+        "label": "Steam generators",
+        "role": "heat-transfer",
+        "order": 2
+      },
+      {
+        "id": "primary",
+        "label": "Primary system",
+        "role": "primary-system",
+        "order": 1
+      },
+      {
+        "id": "secondary",
+        "label": "Secondary system",
+        "role": "secondary-system",
+        "order": 3
+      },
+      {
+        "id": "support",
+        "label": "Support systems",
+        "role": "support-system",
+        "order": 4
+      },
+      {
+        "id": "unit-status",
+        "label": "Unit status",
+        "role": "unit-status",
+        "order": 0
+      }
+    ],
+    "lenses": [
+      {
+        "id": "all",
+        "label": "Full overview",
+        "description": "Show the authored overview surface."
+      },
+      {
+        "id": "feedwater",
+        "label": "Feedwater",
+        "description": "Project feedwater components and paths.",
+        "lens": {
+          "mode": "service-layer",
+          "service": "feedwater",
+          "selectedConnectionIds": []
+        }
+      },
+      {
+        "id": "primary",
+        "label": "Primary coolant",
+        "description": "Project primary coolant components and paths.",
+        "lens": {
+          "mode": "service-layer",
+          "service": "primaryCoolant",
+          "selectedConnectionIds": []
+        }
+      },
+      {
+        "id": "steam",
+        "label": "Steam path",
+        "description": "Project main steam and exhaust paths.",
+        "lens": {
+          "mode": "service-layer",
+          "service": "mainSteam",
+          "selectedConnectionIds": []
+        }
+      }
+    ],
+    "widgets": [
+      {
+        "id": "reactor-vessel",
+        "type": "vessel",
+        "label": "Reactor Vessel",
+        "region": "primary",
+        "role": "reactor-vessel",
+        "componentIds": [
+          "core",
+          "vessel"
+        ],
+        "geometry": {
+          "x": 338,
+          "y": 440,
+          "width": 254,
+          "height": 424
+        },
+        "binds": [
+          {
+            "key": "power",
+            "label": "Core power",
+            "variablePath": "core.totalThermalPowerMw",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "coolant",
+            "label": "Coolant temp",
+            "variablePath": "vessel.meanPrimaryCoolantTemperatureC",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "inventory",
+            "label": "Inventory",
+            "variablePath": "vessel.primaryCoolantInventoryKg",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "cooling",
+            "label": "Cooling",
+            "variablePath": "core.coreCoolingAvailabilityFraction",
+            "digits": 2,
+            "display": "percent"
+          }
+        ],
+        "ports": [
+          {
+            "name": "hotLegA",
+            "x": 249.5,
+            "y": 194.5
+          }
+        ]
+      },
+      {
+        "id": "sg-a",
+        "type": "heatExchanger",
+        "label": "SG A",
+        "region": "heat-transfer",
+        "role": "steam-generator",
+        "componentIds": [
+          "sgA"
+        ],
+        "geometry": {
+          "x": 1193,
+          "y": 520,
+          "width": 334,
+          "height": 154
+        },
+        "binds": [
+          {
+            "key": "level",
+            "label": "Level",
+            "variablePath": "sgA.levelPercent",
+            "digits": 0,
+            "display": "percent"
+          },
+          {
+            "key": "pressure",
+            "label": "P",
+            "variablePath": "sgA.pressureMPa",
+            "digits": 2,
+            "display": "number"
+          },
+          {
+            "key": "steam",
+            "label": "Steam",
+            "variablePath": "sg-a-steam-to-msiv-a.flowKgPerS",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "feedwater",
+            "label": "FW",
+            "variablePath": "feedwater-control-valve-a-to-sg-a.flowKgPerS",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "heat",
+            "label": "Heat",
+            "variablePath": "sgA.heatTransferMw",
+            "digits": 0,
+            "display": "number"
+          },
+          {
+            "key": "tubeCoverage",
+            "label": "Tube cov",
+            "variablePath": "sgA.tubeCoverageFraction",
+            "digits": 2,
+            "display": "percent"
+          },
+          {
+            "key": "radiation",
+            "label": "Rad",
+            "variablePath": "sgA.secondaryRadiationMSvPerH",
+            "digits": 2,
+            "display": "number"
+          }
+        ],
+        "ports": [
+          {
+            "name": "primaryIn",
+            "x": 4.5,
+            "y": 62.5
+          }
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "id": "primary-hot-leg-a",
+        "label": "Loop A hot leg",
+        "connectionId": "rcs-hot-leg-a",
+        "fromWidgetId": "reactor-vessel",
+        "fromPortName": "hotLegA",
+        "toWidgetId": "sg-a",
+        "toPortName": "primaryIn",
+        "waypoints": [],
+        "binds": [
+          {
+            "key": "flow",
+            "label": "Hot-leg flow",
+            "variablePath": "rcs-hot-leg-a.flowKgPerS",
+            "digits": 0,
+            "display": "number"
+          }
+        ],
+        "service": "primary"
+      }
+    ]
+  }

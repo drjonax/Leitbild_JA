@@ -27,6 +27,7 @@ export const processPlantUnitDomainDataSchema = z.object({
   type: z.literal('process-plant-unit'),
   schemaVersion: z.literal(1),
   systemId: idSchema,
+  designLibraryId: idSchema.optional(),
   clusterId: idSchema.optional(),
   coolingWater: z.string().min(1).optional(),
   projection: processPlantUnitProjectionSchema.optional(),

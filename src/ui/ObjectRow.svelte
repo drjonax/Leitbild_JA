@@ -16,6 +16,7 @@
     readonly selectObject: (object: OperationalObject) => void
     readonly deleteObject: (object: OperationalObject) => Promise<void>
     readonly openProcessSurface?: (object: OperationalObject) => void
+    readonly canOpenProcessSurface?: (object: OperationalObject) => boolean
   }
 
   let {
@@ -29,6 +30,7 @@
     selectObject,
     deleteObject,
     openProcessSurface,
+    canOpenProcessSurface,
   }: Props = $props()
 
   let newInfoBadge: HTMLButtonElement | null = $state(null)
@@ -62,7 +64,10 @@
     markSeen(object)
   }
 
-  const processSurfaceAvailable = $derived(object.domain === 'process-plant' && openProcessSurface !== undefined)
+  const processSurfaceAvailable = $derived(
+    openProcessSurface !== undefined
+      && (canOpenProcessSurface?.(object) ?? false),
+  )
 </script>
 
 <div

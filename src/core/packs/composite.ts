@@ -1,5 +1,6 @@
 import type { OperationalObject } from '../model/index.ts'
 import type { LeitbildPack, PackCommandRequest, PackCreationGeometry, PackMapAreaFeature, PackObjectPresentation, PackQueryRequest, PackTargetContext } from './protocol.ts'
+import type { PackObjectDisplay } from './display-protocol.ts'
 
 const packForObject = (
   packs: ReadonlyArray<LeitbildPack>,
@@ -55,6 +56,16 @@ const packForCancelCommand = (
   return matches[0]!
 }
 
+const assertUniqueDisplayCapabilities = (packs: ReadonlyArray<LeitbildPack>): void => {
+  const seen = new Set<string>()
+  for (const pack of packs) {
+    for (const capability of pack.displayCapabilities ?? []) {
+      if (seen.has(capability.id)) throw new Error(`duplicate display capability id: ${capability.id}`)
+      seen.add(capability.id)
+    }
+  }
+}
+
 export const createCompositePack = (config: {
   readonly id: string
   readonly name: string
@@ -63,6 +74,7 @@ export const createCompositePack = (config: {
   if (config.packs.length === 0) throw new Error('composite pack requires at least one pack')
   assertUniquePackIds(config.packs.flatMap(pack => pack.categories), 'object category')
   assertUniquePackIds(config.packs.flatMap(pack => pack.createObjectTypes), 'create object type')
+  assertUniqueDisplayCapabilities(config.packs)
   const primaryPack = config.packs[0]!
   return {
     id: config.id,
@@ -91,6 +103,9 @@ export const createCompositePack = (config: {
       config.packs.flatMap(pack => pack.mapAreaFeatures?.(context) ?? []),
     mapAreaFeatureQueries: (context): ReadonlyArray<PackQueryRequest> =>
       config.packs.flatMap(pack => pack.mapAreaFeatureQueries?.(context) ?? []),
+    displayCapabilities: config.packs.flatMap(pack => pack.displayCapabilities ?? []),
+    displaysForObject: (object, context): ReadonlyArray<PackObjectDisplay> =>
+      config.packs.flatMap(pack => pack.displaysForObject?.(object, context) ?? []),
     defaultObjectLabel: (typeId, context): string => {
       return packForCreateType(config.packs, typeId).defaultObjectLabel(typeId, context)
     },

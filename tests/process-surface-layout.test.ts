@@ -87,4 +87,35 @@ describe('process surface layout storage', () => {
       surfaceId: 'unit-overview',
     }, storage)).toThrow('invalid coordinates')
   })
+
+  test('isolates stored layout by design library id', () => {
+    const storage = createMemoryStorage()
+    const controlInstanceId = 'control-instance:library-layout' as ControlInstanceId
+    storeProcessSurfaceLayout({
+      controlInstanceId,
+      systemId: 'unit-a',
+      surfaceId: 'unit-overview',
+      designLibraryId: 'reference',
+      layout: { 'reactor-vessel': { x: 10, y: 20 } },
+    }, storage)
+    storeProcessSurfaceLayout({
+      controlInstanceId,
+      systemId: 'unit-a',
+      surfaceId: 'unit-overview',
+      designLibraryId: 'ops-library-a',
+      layout: { 'reactor-vessel': { x: 120, y: 220 } },
+    }, storage)
+    expect(readProcessSurfaceLayout({
+      controlInstanceId,
+      systemId: 'unit-a',
+      surfaceId: 'unit-overview',
+      designLibraryId: 'reference',
+    }, storage)).toEqual({ 'reactor-vessel': { x: 10, y: 20 } })
+    expect(readProcessSurfaceLayout({
+      controlInstanceId,
+      systemId: 'unit-a',
+      surfaceId: 'unit-overview',
+      designLibraryId: 'ops-library-a',
+    }, storage)).toEqual({ 'reactor-vessel': { x: 120, y: 220 } })
+  })
 })

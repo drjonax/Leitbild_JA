@@ -72,6 +72,7 @@ export interface ScenarioProcessSystemDefinition {
   readonly id: string
   readonly pack: string
   readonly componentLibrary: string
+  readonly designLibraryId?: string
   readonly graph?: unknown
   readonly graphRef?: string
   readonly parameters?: Record<string, unknown>
@@ -260,6 +261,7 @@ export const scenarioProcessSystemDefinitionSchema = z.object({
   id: idSchema,
   pack: idSchema,
   componentLibrary: idSchema,
+  designLibraryId: idSchema.optional(),
   graph: z.unknown().optional(),
   graphRef: idSchema.optional(),
   parameters: z.record(z.unknown()).optional(),

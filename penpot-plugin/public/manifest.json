@@ -1,0 +1,12 @@
+{
+  "name": "Leitbild Process Surface",
+  "description": "Annotate and export LB process-surface layouts from Penpot",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.svg",
+  "permissions": [
+    "content:read",
+    "content:write",
+    "allow:downloads"
+  ]
+}

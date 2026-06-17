@@ -1,6 +1,7 @@
 import type { GeoJsonLineString, GeoJsonPoint, GeoJsonPolygon, InteractionHandler, IsoTimestamp, ObjectId, OperationalObject } from '../model/index.ts'
 import type { RoutingAdapter } from '../../routing/protocol.ts'
 import type { DatasetConfig, DatasetId } from '../../reference-data/types.ts'
+import type { PackDisplayCapability, PackDisplayContext, PackObjectDisplay } from './display-protocol.ts'
 
 /** Builder a pack declares to contribute a reference dataset. The CLI reads `id`
  * for filtering and listing; `build` runs only when the pipeline actually
@@ -260,6 +261,7 @@ export interface LeitbildPack {
    * optional source-picker. See ADR 0023.
    */
   readonly mapLayerGroups?: ReadonlyArray<PackMapLayerGroup>
+  readonly displayCapabilities?: ReadonlyArray<PackDisplayCapability>
   readonly scenario?: PackScenarioSupport
   readonly categories: ReadonlyArray<PackObjectCategory>
   readonly createObjectTypes: ReadonlyArray<PackCreateObjectType>
@@ -278,6 +280,10 @@ export interface LeitbildPack {
   readonly mapAreaFeatureQueries?: (
     context: PackObjectPresentationContext,
   ) => ReadonlyArray<PackQueryRequest>
+  readonly displaysForObject?: (
+    object: OperationalObject,
+    context: PackDisplayContext,
+  ) => ReadonlyArray<PackObjectDisplay>
   readonly defaultObjectLabel: (
     typeId: string,
     context: PackObjectCreationContext,

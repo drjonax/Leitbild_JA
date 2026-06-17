@@ -5,6 +5,7 @@ import type { LeitbildPack, PackCommandRequest, PackCreationGeometry, PackObject
 import { processPlantControlWriteCommandKind } from './commands.ts'
 import { emptyProcessPlantProjection, processPlantDomainId, processPlantUnitDomainDataSchema, type ProcessPlantUnitDomainData } from './model.ts'
 import { processPlantSimAdapterId, processPlantSimProviderId } from './sim/constants.ts'
+import { processSurfaceDesignLibraryIds } from './surfaces/design-sources/design-libraries.ts'
 
 const unsupported = (operation: string): never => {
   throw new Error(`process-plant pack does not support ${operation}`)
@@ -50,6 +51,7 @@ const expandUnitObject = (spec: PackScenarioObjectSpec, at: IsoTimestamp): Opera
     type: 'process-plant-unit',
     schemaVersion: 1,
     systemId,
+    ...optionalUnitData(spec, 'designLibraryId'),
     ...optionalUnitData(spec, 'clusterId'),
     ...optionalUnitData(spec, 'coolingWater'),
     projection: emptyProcessPlantProjection(at),
@@ -120,6 +122,15 @@ export const processPlantPack: LeitbildPack = {
     { name: 'Leitbild PWR operations wiki', url: 'https://github.com/michaelhil/leitbild/blob/main/docs/wiki/pwr-ops.md' },
   ],
   defaultSimulationProviderId: processPlantSimProviderId,
+  displayCapabilities: [{
+    id: 'process-plant.surface',
+    label: 'Process display',
+    packId: 'process-plant',
+    displayKind: 'surface',
+    defaultLibraryId: 'reference',
+    supportedLibraryIds: [...processSurfaceDesignLibraryIds],
+    preloadPriority: 'after-ready',
+  }],
   scenario: {
     expandObject: (spec, context): OperationalObject => {
       if (spec.type !== 'unit') unsupported(`scenario object type ${spec.type}`)
@@ -145,6 +156,16 @@ export const processPlantPack: LeitbildPack = {
       status: packStatus('idle', object.operational.status),
       fields: [packField('warning', 'Warning', 'Object is outside the process-plant pack vocabulary')],
     }
+  },
+  displaysForObject: (object): ReadonlyArray<{ readonly capabilityId: string; readonly objectId: string; readonly systemId: string; readonly label: string }> => {
+    const data = parseUnitData(object)
+    if (!data) return []
+    return [{
+      capabilityId: 'process-plant.surface',
+      objectId: object.id,
+      systemId: data.systemId,
+      label: `${object.label} surface`,
+    }]
   },
   defaultObjectLabel: (typeId: string): string =>
     unsupported(`default label for create type ${typeId}`),

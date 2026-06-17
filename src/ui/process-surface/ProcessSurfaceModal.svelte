@@ -55,6 +55,7 @@
   let artifactModal = $state<ProcessPlantArtifactKind | null>(null)
   let widgetPositions = $state<ProcessSurfaceLayout>({})
   let loadedSystemId = $state<string | null>(null)
+  let activeDesignLibraryId = $state('reference')
   let windowBounds = $state<ProcessSurfaceWindowBounds>({ x: 72, y: 72, width: 1120, height: 720 })
   let windowDragState = $state<WindowDragState | null>(null)
   let boundsInitialized = false
@@ -91,12 +92,20 @@
     return systemId
   }
 
+  const designLibraryIdFor = (candidate: OperationalObject): string => {
+    const data = candidate.domainData
+    if (typeof data !== 'object' || data === null || Array.isArray(data)) return 'reference'
+    const value = (data as Record<string, unknown>).designLibraryId
+    return typeof value === 'string' && value.length > 0 ? value : 'reference'
+  }
+
   const refreshSnapshot = async (
     instanceId: ControlInstanceId,
     systemId: string,
     surfaceId: string,
+    designLibraryId: string,
   ): Promise<void> => {
-    const snapshot = await readProcessSurfaceSnapshot(instanceId, systemId, surfaceId)
+    const snapshot = await readProcessSurfaceSnapshot(instanceId, systemId, surfaceId, designLibraryId)
     values = new Map(snapshot.values.map(value => [value.path, value]))
   }
 
@@ -140,6 +149,7 @@
       controlInstanceId,
       systemId,
       surfaceId: currentSurface.id,
+      designLibraryId: activeDesignLibraryId,
       bounds,
     })
   }
@@ -215,6 +225,7 @@
         controlInstanceId,
         systemId,
         surfaceId: currentSurface.id,
+        designLibraryId: activeDesignLibraryId,
         layout: next,
       })
     }
@@ -224,24 +235,26 @@
     lens: ProcessSurfaceLensOption,
     systemId: string,
     surfaceId: string,
+    designLibraryId: string,
   ): Promise<void> => {
     activeLensId = lens.id
     if (lens.lens === undefined) {
       projection = null
       return
     }
-    projection = await readProcessSurfaceProjection(controlInstanceId, systemId, surfaceId, lens.lens)
+    projection = await readProcessSurfaceProjection(controlInstanceId, systemId, surfaceId, lens.lens, designLibraryId)
   }
 
   const startSnapshotRefresh = (config: {
     readonly instanceId: ControlInstanceId
     readonly systemId: string
     readonly surfaceId: string
+    readonly designLibraryId: string
     readonly isCancelled: () => boolean
   }): (() => void) => {
     const refreshSafely = async (): Promise<void> => {
       try {
-        await refreshSnapshot(config.instanceId, config.systemId, config.surfaceId)
+        await refreshSnapshot(config.instanceId, config.systemId, config.surfaceId, config.designLibraryId)
       } catch (err) {
         if (!config.isCancelled()) error = err instanceof Error ? err.message : String(err)
       }
@@ -271,12 +284,17 @@
         error = null
         values = new Map()
         const systemId = systemIdFor(selectedObject)
-        const surfaces = await listProcessSurfaces(selectedControlInstanceId, systemId)
-        const first = surfaces[0]
+        const requestedDesignLibraryId = designLibraryIdFor(selectedObject)
+        const surfaceResult = await listProcessSurfaces(selectedControlInstanceId, systemId)
+        const first = surfaceResult.surfaces[0]
         if (!first) throw new Error(`no process displays are available for ${systemId}`)
-        const nextSurface = await readProcessSurface(selectedControlInstanceId, systemId, first.id)
+        const designLibraryId = surfaceResult.designLibraries.includes(requestedDesignLibraryId)
+          ? requestedDesignLibraryId
+          : surfaceResult.defaultDesignLibraryId
+        const nextSurface = await readProcessSurface(selectedControlInstanceId, systemId, first.id, designLibraryId)
         if (cancelled) return
         loadedSystemId = systemId
+        activeDesignLibraryId = designLibraryId
         surface = nextSurface
         projection = null
         activeLensId = nextSurface.lenses[0]?.id ?? 'all'
@@ -284,18 +302,21 @@
           controlInstanceId: selectedControlInstanceId,
           systemId,
           surfaceId: nextSurface.id,
+          designLibraryId,
         })
         windowBounds = clampWindowBounds(readProcessSurfaceWindowBounds({
           controlInstanceId: selectedControlInstanceId,
           systemId,
           surfaceId: nextSurface.id,
+          designLibraryId,
         }) ?? windowBounds)
-        await refreshSnapshot(selectedControlInstanceId, systemId, first.id)
+        await refreshSnapshot(selectedControlInstanceId, systemId, first.id, designLibraryId)
         if (cancelled) return
         stopRefresh = startSnapshotRefresh({
           instanceId: selectedControlInstanceId,
           systemId,
           surfaceId: first.id,
+          designLibraryId,
           isCancelled: () => cancelled,
         })
       } catch (err) {
@@ -360,7 +381,7 @@
                     const currentSurface = surface
                     const systemId = loadedSystemId
                     if (!currentSurface || !systemId) throw new Error('process display is not ready')
-                    await applyLens(option, systemId, currentSurface.id)
+                    await applyLens(option, systemId, currentSurface.id, activeDesignLibraryId)
                   } catch (err) {
                     error = err instanceof Error ? err.message : String(err)
                   }

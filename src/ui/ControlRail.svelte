@@ -38,6 +38,7 @@
     readonly selectObject: (object: OperationalObject) => void
     readonly deleteObject: (object: OperationalObject) => Promise<void>
     readonly openProcessSurface?: (object: OperationalObject) => void
+    readonly canOpenProcessSurface?: (object: OperationalObject) => boolean
     readonly beginPlacement: (type: PackCreateObjectType) => void
     readonly cancelPlacement: () => void
     readonly openStatusModal: () => void
@@ -71,6 +72,7 @@
     selectObject,
     deleteObject,
     openProcessSurface,
+    canOpenProcessSurface,
     beginPlacement,
     cancelPlacement,
     openStatusModal,
@@ -176,6 +178,7 @@
       {selectObject}
       {deleteObject}
       {openProcessSurface}
+      {canOpenProcessSurface}
     />
   {/each}
 

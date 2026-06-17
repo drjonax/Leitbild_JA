@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitbild Penpot Plugin</title>
+    <style>
+      :root { color-scheme: light dark; font-family: Inter, system-ui, sans-serif; }
+      body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; }
+      .row { display: flex; gap: 8px; margin-bottom: 8px; }
+      button { padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #111827; color: inherit; cursor: pointer; }
+      input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: inherit; }
+      pre { margin: 8px 0 0; background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 8px; white-space: pre-wrap; font-size: 12px; max-height: 260px; overflow: auto; }
+    </style>
+    <script type="module" crossorigin src="/index.js"></script>
+  </head>
+  <body>
+    <div class="row">
+      <button id="inspect">Inspect selection</button>
+      <button id="validate">Validate surface</button>
+      <button id="export">Export surface</button>
+    </div>
+    <div class="row">
+      <input id="annotation" type="text" placeholder="LB|widget|id=...|type=...|component=..." />
+      <button id="annotate">Apply</button>
+    </div>
+    <pre id="output">Ready.</pre>
+  </body>
+</html>

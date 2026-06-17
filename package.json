@@ -24,6 +24,12 @@
     "process-plant:acceptance": "bun run scripts/process-plant/acceptance-traces.ts",
     "process-plant:extended-validation": "bun run scripts/process-plant/extended-validation.ts",
     "process-plant:balance": "bun run scripts/process-plant/feedwater-balance-trace.ts",
+    "process-plant:sync-penpot-plugin-catalog": "bun run scripts/process-plant/sync-penpot-plugin-catalog.ts",
+    "process-plant:validate-design-artifact": "bun run scripts/process-plant/validate-design-artifact.ts",
+    "process-plant:bootstrap-design-artifact": "bun run scripts/process-plant/bootstrap-design-artifact.ts",
+    "penpot-plugin:dev": "bun --cwd=penpot-plugin run dev",
+    "penpot-plugin:build": "bun --cwd=penpot-plugin run build",
+    "penpot-plugin:check": "bun --cwd=penpot-plugin run check",
     "test": "bun test",
     "health": "bun run check && bun test && bun run build:ui"
   },
