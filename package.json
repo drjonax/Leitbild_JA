@@ -27,6 +27,7 @@
     "process-plant:sync-penpot-plugin-catalog": "bun run scripts/process-plant/sync-penpot-plugin-catalog.ts",
     "process-plant:validate-design-artifact": "bun run scripts/process-plant/validate-design-artifact.ts",
     "process-plant:bootstrap-design-artifact": "bun run scripts/process-plant/bootstrap-design-artifact.ts",
+    "penpot-plugin:connect": "bun run scripts/process-plant/start-penpot-connection.ts",
     "penpot-plugin:dev": "bun --cwd=penpot-plugin run dev",
     "penpot-plugin:build": "bun --cwd=penpot-plugin run build",
     "penpot-plugin:check": "bun --cwd=penpot-plugin run check",

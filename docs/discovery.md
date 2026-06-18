@@ -107,6 +107,15 @@ The endpoint does not serialize Zod schemas or per-action payload contracts. Cli
 
 V1 discovery reports unauthenticated access with `modes: ["none"]`. Bearer auth is listed only as planned.
 
+## 11.1 Development-Gated Preview Routes
+
+Process-surface preview write routes are intentionally excluded from the default discovery manifest contract:
+
+- `POST /api/control-instances/{id}/process-surface-preview`
+- `DELETE /api/control-instances/{id}/process-surface-preview`
+
+These routes are development-only and require explicit server-side enablement and host gating via environment configuration. Clients should not assume preview writes are available unless an operator has enabled them for that deployment.
+
 ## 12. Examples
 
 Full V1 response, serialized from `buildManifest("https://leitbild.example")` and valid against `discoveryManifestSchema`:

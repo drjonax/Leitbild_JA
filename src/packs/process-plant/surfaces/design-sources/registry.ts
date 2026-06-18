@@ -5,12 +5,18 @@ import { normalizePenpotDesignSource } from './penpot-adapter.ts'
 import { generateProcessSurfaceFromPenpotSource } from '../penpot/generate-surface.ts'
 import { defaultProcessSurfaceLibraryId } from './library-selection.ts'
 import { processSurfaceDesignLibraryIds, type ProcessSurfaceDesignLibraryId } from './design-libraries.ts'
+import { getProcessSurfacePreviewOverride } from './preview-overrides.ts'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export interface ResolvedProcessSurfaceDefinition {
   readonly definition: ProcessSurfaceDefinition
   readonly revisionToken: string
+}
+
+export interface ProcessSurfacePreviewContext {
+  readonly controlInstanceId: string
+  readonly systemId: string
 }
 
 const authoredSurfaceFor = (surfaceId: string): ProcessSurfaceDefinition => {
@@ -112,7 +118,27 @@ export const resolveProcessSurfaceDefinitionForLibraryWithRevision = (config: {
   readonly graph: CompiledPlantGraph
   readonly surfaceId: string
   readonly designLibraryId: string
+  readonly preview?: ProcessSurfacePreviewContext
 }): ResolvedProcessSurfaceDefinition => {
+  if (config.preview) {
+    const preview = getProcessSurfacePreviewOverride({
+      key: {
+        controlInstanceId: config.preview.controlInstanceId,
+        systemId: config.preview.systemId,
+        surfaceId: config.surfaceId,
+        designLibraryId: config.designLibraryId,
+      },
+    })
+    if (preview) {
+      return {
+        definition: generateProcessSurfaceFromPenpotSource({
+          source: preview.normalizedSurface,
+          graph: config.graph,
+        }),
+        revisionToken: preview.revisionToken,
+      }
+    }
+  }
   if (config.designLibraryId === defaultProcessSurfaceLibraryId) {
     return {
       definition: authoredSurfaceFor(config.surfaceId),
@@ -140,5 +166,6 @@ export const resolveProcessSurfaceDefinitionForLibrary = (config: {
   readonly graph: CompiledPlantGraph
   readonly surfaceId: string
   readonly designLibraryId: string
+  readonly preview?: ProcessSurfacePreviewContext
 }): ProcessSurfaceDefinition =>
   resolveProcessSurfaceDefinitionForLibraryWithRevision(config).definition

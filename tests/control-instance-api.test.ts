@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { mkdtemp } from 'node:fs/promises'
 import { join } from 'node:path'
+import { resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import type { ControlInstanceId, DomainEvent, OperationalObject, SimulationClockState } from '../src/core/model/index.ts'
 import { deleteObjectCommandKind, geoPointFromLonLat } from '../src/core/model/index.ts'
@@ -16,8 +18,11 @@ import { createLocalTrafficSimulationAdapter } from '../src/packs/traffic/sim/ad
 import { trafficPack } from '../src/packs/traffic/pack.ts'
 import { createLocalWeatherSimulationAdapter } from '../src/packs/weather/sim/adapter.ts'
 import { weatherPack } from '../src/packs/weather/pack.ts'
+import { createLocalProcessPlantSimulationAdapter } from '../src/packs/process-plant/sim/adapter.ts'
+import { processPlantPack } from '../src/packs/process-plant/pack.ts'
 import { createTestScenarioCatalog } from './helpers.ts'
 import { osloAmbulanceScenario } from '../src/scenarios/index.ts'
+import type { NormalizedDesignSurface } from '../src/packs/process-plant/surfaces/design-sources/model.ts'
 
 interface ApiResponse<T> {
   readonly status: number
@@ -37,6 +42,48 @@ const createTestRegistry = async (): Promise<ControlInstanceRegistry> => {
     interactionHandlers: [ambulancePack, trafficPack, weatherPack].flatMap(pack => pack.interactionHandlers ?? []),
   })
 }
+
+const createProcessPlantTestRegistry = async (): Promise<ControlInstanceRegistry> => {
+  const dataDir = await mkdtemp(join(tmpdir(), 'leitbild-process-preview-api-test-'))
+  return createControlInstanceRegistry({
+    dataDir,
+    scenarioCatalog: createTestScenarioCatalog(),
+    simulationAdapters: [
+      createLocalProcessPlantSimulationAdapter(),
+      createLocalAmbulanceSimulationAdapter({ routing: createDirectRoutingAdapter() }),
+      createLocalTrafficSimulationAdapter(),
+      createLocalWeatherSimulationAdapter(),
+    ],
+    interactionHandlers: [processPlantPack, ambulancePack, trafficPack, weatherPack]
+      .flatMap(pack => pack.interactionHandlers ?? []),
+  })
+}
+
+const withTemporaryEnv = async (
+  overrides: Record<string, string | undefined>,
+  run: () => Promise<void>,
+): Promise<void> => {
+  const previous = new Map<string, string | undefined>()
+  for (const [key, value] of Object.entries(overrides)) {
+    previous.set(key, process.env[key])
+    if (value === undefined) delete process.env[key]
+    else process.env[key] = value
+  }
+  try {
+    await run()
+  } finally {
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+  }
+}
+
+const loadPreviewSurfacePayload = (): NormalizedDesignSurface =>
+  JSON.parse(readFileSync(resolve(
+    import.meta.dir,
+    '../src/packs/process-plant/surfaces/design-sources/artifacts/ops-library-a/unit-overview.1.0.0.json',
+  ), 'utf8')) as NormalizedDesignSurface
 
 const callRoute = async <T>(
   registry: ControlInstanceRegistry,
@@ -747,5 +794,286 @@ describe('control instance API', () => {
     )
     expect(response.status).toBe(400)
     expect(response.body.error.code).toBe('invalid_request')
+  })
+
+  test('gates process-surface preview routes behind the feature flag', async () => {
+    const registry = await createProcessPlantTestRegistry()
+    try {
+      await callRoute(
+        registry,
+        '/api/control-instances/preview-disabled',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenarioId: 'halden-process-plant-demo' }),
+        },
+      )
+      await withTemporaryEnv({
+        LEITBILD_ENABLE_SURFACE_PREVIEW_PUSH: 'false',
+        LEITBILD_SURFACE_PREVIEW_ALLOWED_HOSTS: 'leitbild.test',
+      }, async () => {
+        const response = await callRoute<{ readonly error: { readonly code: string } }>(
+          registry,
+          '/api/control-instances/preview-disabled/process-surface-preview',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId: 'unit-1',
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+              surface: loadPreviewSurfacePayload(),
+            }),
+          },
+        )
+        expect(response.status).toBe(404)
+        expect(response.body.error.code).toBe('preview_not_enabled')
+      })
+    } finally {
+      await registry.close('preview-disabled' as ControlInstanceId)
+    }
+  })
+
+  test('applies, replays, and clears process-surface previews while keeping values runtime-backed', async () => {
+    const registry = await createProcessPlantTestRegistry()
+    try {
+      const joined = await callRoute<{ readonly snapshot: { readonly objects: readonly OperationalObject[] } }>(
+        registry,
+        '/api/control-instances/preview-live',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenarioId: 'halden-process-plant-demo' }),
+        },
+      )
+      const processDisplayObject = joined.body.snapshot.objects.find(object =>
+        object.domain === 'process-plant'
+        && typeof (object.domainData as { readonly systemId?: unknown } | undefined)?.systemId === 'string')
+      if (!processDisplayObject) throw new Error('missing process display object')
+      const systemId = (processDisplayObject.domainData as { readonly systemId: string }).systemId
+      const previewPayload = {
+        ...loadPreviewSurfacePayload(),
+        title: 'Unit Overview (Preview API Test)',
+      } satisfies NormalizedDesignSurface
+
+      await withTemporaryEnv({
+        LEITBILD_ENABLE_SURFACE_PREVIEW_PUSH: 'true',
+        LEITBILD_SURFACE_PREVIEW_ALLOWED_HOSTS: 'leitbild.test',
+      }, async () => {
+        const write = await callRoute<{
+          readonly ok: boolean
+          readonly replayed: boolean
+          readonly revisionToken: string
+        }>(
+          registry,
+          '/api/control-instances/preview-live/process-surface-preview',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId,
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+              idempotencyKey: 'preview-live-key',
+              surface: previewPayload,
+            }),
+          },
+        )
+        expect(write.status).toBe(200)
+        expect(write.body.ok).toBe(true)
+        expect(write.body.replayed).toBe(false)
+
+        const replay = await callRoute<{
+          readonly ok: boolean
+          readonly replayed: boolean
+        }>(
+          registry,
+          '/api/control-instances/preview-live/process-surface-preview',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId,
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+              idempotencyKey: 'preview-live-key',
+              surface: previewPayload,
+            }),
+          },
+        )
+        expect(replay.status).toBe(200)
+        expect(replay.body.replayed).toBe(true)
+
+        const conflict = await callRoute<{ readonly error: { readonly code: string } }>(
+          registry,
+          '/api/control-instances/preview-live/process-surface-preview',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId,
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+              idempotencyKey: 'preview-live-key',
+              surface: { ...previewPayload, title: 'Conflict Payload' },
+            }),
+          },
+        )
+        expect(conflict.status).toBe(409)
+        expect(conflict.body.error.code).toBe('idempotency_conflict')
+
+        const readPreview = await callRoute<{
+          readonly response: {
+            readonly ok: boolean
+            readonly result?: {
+              readonly surface?: {
+                readonly title: string
+              }
+            }
+          }
+        }>(
+          registry,
+          '/api/control-instances/preview-live/queries',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              packId: 'process-plant',
+              kind: 'process-plant.surface.read',
+              payload: {
+                systemId,
+                surfaceId: 'unit-overview',
+                designLibraryId: 'ops-library-a',
+              },
+            }),
+          },
+        )
+        expect(readPreview.status).toBe(200)
+        expect(readPreview.body.response.ok).toBe(true)
+        expect(readPreview.body.response.result?.surface?.title).toBe('Unit Overview (Preview API Test)')
+
+        const surfaceSnapshot = await callRoute<{
+          readonly response: {
+            readonly ok: boolean
+            readonly result?: {
+              readonly values?: ReadonlyArray<{
+                readonly path: string
+                readonly value: unknown
+              }>
+            }
+          }
+        }>(
+          registry,
+          '/api/control-instances/preview-live/queries',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              packId: 'process-plant',
+              kind: 'process-plant.surface.snapshot',
+              payload: {
+                systemId,
+                surfaceId: 'unit-overview',
+                designLibraryId: 'ops-library-a',
+              },
+            }),
+          },
+        )
+        const firstValue = surfaceSnapshot.body.response.result?.values?.[0]
+        if (!firstValue) throw new Error('missing surface snapshot value')
+
+        const variablesRead = await callRoute<{
+          readonly response: {
+            readonly ok: boolean
+            readonly result?: {
+              readonly variables?: ReadonlyArray<{
+                readonly path: string
+                readonly value: unknown
+                readonly writable: boolean
+              }>
+            }
+          }
+        }>(
+          registry,
+          '/api/control-instances/preview-live/queries',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              packId: 'process-plant',
+              kind: 'process-plant.variables.read',
+              payload: {
+                systemId,
+                paths: [firstValue.path],
+              },
+            }),
+          },
+        )
+        const variable = variablesRead.body.response.result?.variables?.[0]
+        if (!variable) throw new Error('missing variable read result')
+        expect(variable.value).toEqual(firstValue.value)
+
+        const clear = await callRoute<{
+          readonly ok: boolean
+          readonly cleared: boolean
+        }>(
+          registry,
+          '/api/control-instances/preview-live/process-surface-preview',
+          {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId,
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+            }),
+          },
+        )
+        expect(clear.status).toBe(200)
+        expect(clear.body.cleared).toBe(true)
+      })
+    } finally {
+      await registry.close('preview-live' as ControlInstanceId)
+    }
+  })
+
+  test('rejects oversized preview payloads', async () => {
+    const registry = await createProcessPlantTestRegistry()
+    try {
+      await callRoute(
+        registry,
+        '/api/control-instances/preview-oversize',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenarioId: 'halden-process-plant-demo' }),
+        },
+      )
+      await withTemporaryEnv({
+        LEITBILD_ENABLE_SURFACE_PREVIEW_PUSH: 'true',
+        LEITBILD_SURFACE_PREVIEW_ALLOWED_HOSTS: 'leitbild.test',
+        LEITBILD_SURFACE_PREVIEW_MAX_BODY_BYTES: '128',
+      }, async () => {
+        const oversized = await callRoute<{ readonly error: { readonly code: string; readonly message: string } }>(
+          registry,
+          '/api/control-instances/preview-oversize/process-surface-preview',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemId: 'unit-1',
+              surfaceId: 'unit-overview',
+              designLibraryId: 'ops-library-a',
+              surface: loadPreviewSurfacePayload(),
+            }),
+          },
+        )
+        expect(oversized.status).toBe(413)
+        expect(oversized.body.error.code).toBe('request_too_large')
+        expect(oversized.body.error.message).toContain('request body too large')
+      })
+    } finally {
+      await registry.close('preview-oversize' as ControlInstanceId)
+    }
   })
 })

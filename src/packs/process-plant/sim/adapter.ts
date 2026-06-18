@@ -269,6 +269,7 @@ export const createLocalProcessPlantSimulationAdapter = (): SimulationAdapter =>
           request,
           systems,
           at: nowIso(),
+          controlInstanceId: config.controlInstanceId,
         })
       },
       observeCommittedEvents: async (events: ReadonlyArray<DomainEvent>): Promise<void> => {

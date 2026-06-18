@@ -77,7 +77,39 @@ Expected output:
 7. Run tests:
    - `bun test tests/process-surface-penpot-*`
    - `bun test tests/process-surface-design-library-swap.test.ts`
+   - `bun test tests/process-surface-preview-overrides.test.ts`
    - `bun test tests/pack-display-protocol.test.ts`
+
+## Live Preview Flow (Dev Only)
+
+Live preview lets Penpot push a temporary process-surface override to one control instance without changing committed artifacts.
+
+- API:
+  - `POST /api/control-instances/{id}/process-surface-preview`
+  - `DELETE /api/control-instances/{id}/process-surface-preview`
+- Scope key: `controlInstanceId + systemId + surfaceId + designLibraryId`
+- Precedence: preview override (if present) -> artifact/reference resolution fallback
+- Lifetime: in-memory with TTL and lifecycle cleanup on control-instance reset/delete
+
+### Important value-integrity rule
+
+Preview only swaps surface geometry/bind mappings. Displayed values continue to come from runtime process simulation snapshots (`process-plant.surface.snapshot`) through bound variable paths.
+
+### Required env gates
+
+- `LEITBILD_ENABLE_SURFACE_PREVIEW_PUSH=true`
+- `LEITBILD_SURFACE_PREVIEW_ALLOWED_HOSTS=<comma-separated-hosts>`
+
+Optional controls:
+
+- `LEITBILD_SURFACE_PREVIEW_MAX_BODY_BYTES`
+- `LEITBILD_SURFACE_PREVIEW_TTL_MS`
+- `LEITBILD_SURFACE_PREVIEW_MAX_ENTRIES`
+- `LEITBILD_SURFACE_PREVIEW_MAX_ENTRIES_PER_CONTROL_INSTANCE`
+- `LEITBILD_SURFACE_PREVIEW_MAX_LIBRARIES_PER_SURFACE`
+- `LEITBILD_SURFACE_PREVIEW_IDEMPOTENCY_TTL_MS`
+- `LEITBILD_SURFACE_PREVIEW_IDEMPOTENCY_MAX_ENTRIES_PER_CONTROL_INSTANCE`
+- `LEITBILD_PREVIEW_ALLOW_UNKNOWN_LIBRARIES=true`
 
 ## Tooling
 

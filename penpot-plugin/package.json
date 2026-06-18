@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host --port 4400",
     "build": "vite build",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "serve:gateway": "bun scripts/dev-gateway.ts"
   },
   "devDependencies": {
     "typescript": "^5.8.0",

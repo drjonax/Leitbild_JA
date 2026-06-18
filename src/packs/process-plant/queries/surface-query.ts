@@ -53,14 +53,16 @@ const compiledSurfaceFor = (
   system: ProcessPlantSystemRuntime,
   surfaceId: string,
   designLibraryId: string,
+  preview: { readonly controlInstanceId: string; readonly systemId: string } | undefined,
 ): CompiledSurfaceRuntimePlan => {
   const graphRevision = `${system.system.graph.specId}:${system.system.graph.components.length}:${system.system.graph.links.length}:${system.system.graph.variables.length}`
   const resolved = resolveProcessSurfaceDefinitionForLibraryWithRevision({
     graph: system.system.graph,
     surfaceId,
     designLibraryId,
+    ...(preview === undefined ? {} : { preview }),
   })
-  const cacheKey = `${surfaceId}:${designLibraryId}:${resolved.revisionToken}:${graphRevision}`
+  const cacheKey = `${surfaceId}:${designLibraryId}:${resolved.revisionToken}:${graphRevision}:${preview?.controlInstanceId ?? 'no-preview'}`
   const existingCache = compiledSurfaceCache.get(system)
   const existingPlan = existingCache?.get(cacheKey)
   if (existingPlan) return existingPlan
@@ -117,6 +119,7 @@ export const answerProcessPlantSurfaceQuery = (config: {
   readonly request: PackQueryRequest
   readonly systems: ReadonlyMap<string, ProcessPlantSystemRuntime>
   readonly at: IsoTimestamp
+  readonly controlInstanceId?: string
 }): PackQueryResponse | undefined => {
   if (!processPlantSurfaceQueryKinds.some(kind => kind === config.request.kind)) return undefined
   if (config.request.kind === 'process-plant.surfaces.list') {
@@ -145,7 +148,17 @@ export const answerProcessPlantSurfaceQuery = (config: {
   const payload = surfaceQuerySchema.parse(config.request.payload)
   const system = requireSystem(config.systems, payload.systemId)
   const designLibraryId = payload.designLibraryId ?? 'reference'
-  const plan = compiledSurfaceFor(system, payload.surfaceId, designLibraryId)
+  const plan = compiledSurfaceFor(
+    system,
+    payload.surfaceId,
+    designLibraryId,
+    config.controlInstanceId
+      ? {
+          controlInstanceId: config.controlInstanceId,
+          systemId: payload.systemId,
+        }
+      : undefined,
+  )
   const surface = plan.surface
   if (config.request.kind === 'process-plant.surface.read') {
     return success(config.request, {

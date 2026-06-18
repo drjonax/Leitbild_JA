@@ -8,9 +8,11 @@
       :root { color-scheme: light dark; font-family: Inter, system-ui, sans-serif; }
       body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; }
       .row { display: flex; gap: 8px; margin-bottom: 8px; }
+      .column { display: grid; gap: 8px; margin-bottom: 8px; }
       button { padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #111827; color: inherit; cursor: pointer; }
-      input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: inherit; }
+      input, select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: inherit; }
       pre { margin: 8px 0 0; background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 8px; white-space: pre-wrap; font-size: 12px; max-height: 260px; overflow: auto; }
+      h3 { margin: 12px 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
     </style>
   </head>
   <body>
@@ -22,6 +24,38 @@
     <div class="row">
       <input id="annotation" type="text" placeholder="LB|widget|id=...|type=...|component=..." />
       <button id="annotate">Apply</button>
+    </div>
+    <h3>Live Preview</h3>
+    <div class="column">
+      <input id="base-url" type="text" placeholder="Leitbild base URL (e.g. http://127.0.0.1:3000)" />
+      <select id="push-target-mode">
+        <option value="design-preview-surface">Push target: Design Preview surface (recommended)</option>
+        <option value="current-surface">Push target: Current surface id</option>
+      </select>
+      <div class="row">
+        <button id="discover">Discover from Leitbild</button>
+      </div>
+      <select id="control-instance-select">
+        <option value="">Control instance (optional dropdown)</option>
+      </select>
+      <input id="control-instance-id" type="text" placeholder="Control instance id (e.g. halden:sandbox)" />
+      <select id="system-select">
+        <option value="">System id (optional dropdown)</option>
+      </select>
+      <input id="system-id" type="text" placeholder="System id (e.g. unit-1)" />
+      <select id="surface-select">
+        <option value="">Surface id (optional dropdown)</option>
+      </select>
+      <input id="surface-id" type="text" placeholder="Surface id (optional, defaults to selected surface)" />
+      <select id="design-library-select">
+        <option value="">Design library (optional dropdown)</option>
+      </select>
+      <input id="design-library-id" type="text" placeholder="Design library id (default: ops-library-a)" />
+      <input id="idempotency-key" type="text" placeholder="Idempotency key (optional)" />
+    </div>
+    <div class="row">
+      <button id="push-live-preview">Push live preview</button>
+      <button id="clear-live-preview">Clear live preview</button>
     </div>
     <pre id="output">Ready.</pre>
     <script type="module" src="/src/ui/main.ts"></script>

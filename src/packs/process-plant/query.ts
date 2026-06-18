@@ -24,6 +24,7 @@ export const answerProcessPlantQuery = (config: {
   readonly request: PackQueryRequest
   readonly systems: ReadonlyMap<string, ProcessPlantSystemRuntime>
   readonly at: IsoTimestamp
+  readonly controlInstanceId?: string
 }): PackQueryResponse => {
   try {
     return answerProcessPlantIcQuery(config)

@@ -4,12 +4,21 @@ import type { Actor } from '../control-instances/actors.ts'
 import type { PackQueryRequest } from '../packs/protocol.ts'
 import type { ControlInstanceRegistry } from '../control-instances/registry.ts'
 import type { ControlInstanceRuntime } from '../control-instances/runtime.ts'
-import { apiError, json, readJson } from './responses.ts'
+import { apiError, json, readJson, readJsonLimited, RequestBodyTooLargeError } from './responses.ts'
 import {
   commandIdempotencyConfigFromEnv,
   commandIdempotencyStoreForRuntime,
   issueCommandWithIdempotency,
 } from './command-idempotency.ts'
+import {
+  clearControlInstancePreviewOverrides,
+  clearProcessSurfacePreviewOverride,
+  processSurfacePreviewOverridesConfigFromEnv,
+  setProcessSurfacePreviewOverride,
+  type ProcessSurfacePreviewOverrideKey,
+} from '../../packs/process-plant/surfaces/design-sources/preview-overrides.ts'
+import { normalizePenpotDesignSource } from '../../packs/process-plant/surfaces/design-sources/penpot-adapter.ts'
+import { processSurfaceDesignLibraryIds } from '../../packs/process-plant/surfaces/design-sources/design-libraries.ts'
 
 export interface ControlInstanceRouteConfig {
   readonly registry: ControlInstanceRegistry
@@ -53,6 +62,90 @@ const packQueryRequestSchema = z.object({
   kind: z.string().min(1),
   payload: z.unknown(),
 })
+
+const processSurfacePreviewWriteRequestSchema = z.object({
+  systemId: z.string().min(1),
+  surfaceId: z.string().min(1),
+  designLibraryId: z.string().min(1).optional(),
+  surface: z.unknown(),
+  idempotencyKey: z.string().min(1).max(256).optional(),
+})
+
+const processSurfacePreviewClearRequestSchema = z.object({
+  systemId: z.string().min(1),
+  surfaceId: z.string().min(1),
+  designLibraryId: z.string().min(1).optional(),
+})
+
+const parseBooleanEnv = (value: string | undefined): boolean =>
+  value === 'true'
+
+const parsePositiveIntegerEnv = (value: string | undefined, fallback: number): number => {
+  if (value === undefined || value.trim() === '') return fallback
+  const parsed = Number(value)
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback
+}
+
+const previewRoutesEnabled = (env: Record<string, string | undefined> = process.env): boolean =>
+  parseBooleanEnv(env.LEITBILD_ENABLE_SURFACE_PREVIEW_PUSH)
+
+const previewMaxBodyBytes = (env: Record<string, string | undefined> = process.env): number =>
+  parsePositiveIntegerEnv(env.LEITBILD_SURFACE_PREVIEW_MAX_BODY_BYTES, 500_000)
+
+const previewAllowUnknownLibraries = (env: Record<string, string | undefined> = process.env): boolean =>
+  parseBooleanEnv(env.LEITBILD_PREVIEW_ALLOW_UNKNOWN_LIBRARIES)
+
+const previewAllowedHosts = (env: Record<string, string | undefined> = process.env): ReadonlySet<string> =>
+  new Set((env.LEITBILD_SURFACE_PREVIEW_ALLOWED_HOSTS ?? '')
+    .split(',')
+    .map(value => value.trim().toLowerCase())
+    .filter(value => value.length > 0))
+
+const localPreviewHostnames = new Set([
+  'localhost',
+  '127.0.0.1',
+  '::1',
+])
+
+const isPreviewHostAllowed = (config: {
+  readonly req: Request
+  readonly url: URL
+  readonly env?: Record<string, string | undefined>
+}): boolean => {
+  const allowedHosts = previewAllowedHosts(config.env)
+  const requestHost = config.url.hostname.toLowerCase()
+  if (localPreviewHostnames.has(requestHost) || allowedHosts.has(requestHost)) return true
+  const originHeader = config.req.headers.get('origin')
+  if (!originHeader) return false
+  try {
+    const originHost = new URL(originHeader).hostname.toLowerCase()
+    return localPreviewHostnames.has(originHost) || allowedHosts.has(originHost)
+  } catch {
+    return false
+  }
+}
+
+const structuredPreviewAudit = (record: {
+  readonly level: 'info' | 'warn'
+  readonly action: 'set' | 'clear'
+  readonly controlInstanceId: ControlInstanceId
+  readonly systemId?: string
+  readonly surfaceId?: string
+  readonly designLibraryId?: string
+  readonly result: string
+  readonly reason?: string
+}): void => {
+  const message = JSON.stringify({
+    scope: 'process-surface-preview',
+    ...record,
+    at: nowIso(),
+  })
+  if (record.level === 'warn') {
+    console.warn(message)
+    return
+  }
+  console.info(message)
+}
 
 const buildActor = (actorId: Actor['id']): Actor => ({
   id: actorId,
@@ -194,6 +287,15 @@ const handleControlInstanceApiInner = async (
     }
     const deleted = await config.registry.delete(controlInstanceId)
     if (!deleted) return apiError(404, 'control_instance_not_found', 'control instance not found')
+    const clearedPreviewOverrides = clearControlInstancePreviewOverrides(controlInstanceId)
+    if (clearedPreviewOverrides > 0) {
+      structuredPreviewAudit({
+        level: 'info',
+        action: 'clear',
+        controlInstanceId,
+        result: 'control_instance_deleted',
+      })
+    }
     return json({ id: controlInstanceId, deleted: true })
   }
 
@@ -237,7 +339,130 @@ const handleControlInstanceApiInner = async (
     const runtime = await config.registry.reset(controlInstanceId, {
       ...(parsed.scenarioId === undefined ? {} : { scenarioId: parsed.scenarioId }),
     })
+    const clearedPreviewOverrides = clearControlInstancePreviewOverrides(controlInstanceId)
+    if (clearedPreviewOverrides > 0) {
+      structuredPreviewAudit({
+        level: 'info',
+        action: 'clear',
+        controlInstanceId,
+        result: 'control_instance_reset',
+      })
+    }
     return json(controlInstanceResponse(config.registry, runtime))
+  }
+
+  const processSurfacePreviewMatch = url.pathname.match(/^\/api\/control-instances\/([^/]+)\/process-surface-preview$/)
+  if (processSurfacePreviewMatch && req.method === 'POST') {
+    if (!previewRoutesEnabled()) {
+      return apiError(404, 'preview_not_enabled', 'process surface preview routes are disabled')
+    }
+    if (!isPreviewHostAllowed({ req, url })) {
+      return apiError(403, 'preview_origin_not_allowed', 'preview writes are restricted to allowed hosts')
+    }
+    const controlInstanceId = controlInstanceIdSchema.parse(decodeURIComponent(processSurfacePreviewMatch[1] ?? ''))
+    const runtime = config.registry.get(controlInstanceId)
+    if (!runtime) return apiError(404, 'control_instance_not_found', 'control instance not found')
+    const raw = await readJsonLimited(req, previewMaxBodyBytes())
+    const parsed = processSurfacePreviewWriteRequestSchema.parse(raw)
+    const designLibraryId = parsed.designLibraryId ?? 'ops-library-a'
+    if (!previewAllowUnknownLibraries() && !processSurfaceDesignLibraryIds.some(candidate => candidate === designLibraryId)) {
+      return apiError(400, 'invalid_request', `unsupported preview design library: ${designLibraryId}`)
+    }
+    const normalized = normalizePenpotDesignSource(parsed.surface)
+    if (normalized.id !== parsed.surfaceId) {
+      return apiError(400, 'invalid_request', `preview surface id mismatch: payload=${normalized.id} request=${parsed.surfaceId}`)
+    }
+    if (normalized.designLibraryId !== designLibraryId) {
+      return apiError(400, 'invalid_request', `preview design library mismatch: payload=${normalized.designLibraryId} request=${designLibraryId}`)
+    }
+    const result = setProcessSurfacePreviewOverride({
+      key: {
+        controlInstanceId,
+        systemId: parsed.systemId,
+        surfaceId: parsed.surfaceId,
+        designLibraryId,
+      },
+      normalizedSurface: normalized,
+      ...(parsed.idempotencyKey === undefined ? {} : { idempotencyKey: parsed.idempotencyKey }),
+      limits: processSurfacePreviewOverridesConfigFromEnv(),
+    })
+    if (result.kind === 'conflict') {
+      structuredPreviewAudit({
+        level: 'warn',
+        action: 'set',
+        controlInstanceId,
+        systemId: parsed.systemId,
+        surfaceId: parsed.surfaceId,
+        designLibraryId,
+        result: 'conflict',
+        reason: result.message,
+      })
+      return apiError(409, 'idempotency_conflict', result.message)
+    }
+    if (result.kind === 'rejected') {
+      structuredPreviewAudit({
+        level: 'warn',
+        action: 'set',
+        controlInstanceId,
+        systemId: parsed.systemId,
+        surfaceId: parsed.surfaceId,
+        designLibraryId,
+        result: result.code,
+        reason: result.message,
+      })
+      return apiError(429, result.code, result.message)
+    }
+    structuredPreviewAudit({
+      level: 'info',
+      action: 'set',
+      controlInstanceId,
+      systemId: parsed.systemId,
+      surfaceId: parsed.surfaceId,
+      designLibraryId,
+      result: result.kind,
+    })
+    return json({
+      ok: true,
+      replayed: result.kind === 'replayed',
+      revisionToken: result.entry.revisionToken,
+      updatedAt: result.entry.updatedAt,
+      expiresAt: new Date(result.entry.expiresAtMs).toISOString(),
+    })
+  }
+
+  if (processSurfacePreviewMatch && req.method === 'DELETE') {
+    if (!previewRoutesEnabled()) {
+      return apiError(404, 'preview_not_enabled', 'process surface preview routes are disabled')
+    }
+    if (!isPreviewHostAllowed({ req, url })) {
+      return apiError(403, 'preview_origin_not_allowed', 'preview writes are restricted to allowed hosts')
+    }
+    const controlInstanceId = controlInstanceIdSchema.parse(decodeURIComponent(processSurfacePreviewMatch[1] ?? ''))
+    const runtime = config.registry.get(controlInstanceId)
+    if (!runtime) return apiError(404, 'control_instance_not_found', 'control instance not found')
+    const raw = await readJsonLimited(req, previewMaxBodyBytes())
+    const parsed = processSurfacePreviewClearRequestSchema.parse(raw)
+    const designLibraryId = parsed.designLibraryId ?? 'ops-library-a'
+    const key: ProcessSurfacePreviewOverrideKey = {
+      controlInstanceId,
+      systemId: parsed.systemId,
+      surfaceId: parsed.surfaceId,
+      designLibraryId,
+    }
+    const cleared = clearProcessSurfacePreviewOverride({ key })
+    structuredPreviewAudit({
+      level: 'info',
+      action: 'clear',
+      controlInstanceId,
+      systemId: parsed.systemId,
+      surfaceId: parsed.surfaceId,
+      designLibraryId,
+      result: cleared ? 'cleared' : 'missing',
+    })
+    return json({
+      ok: true,
+      cleared,
+    })
   }
 
   const objectsMatch = url.pathname.match(/^\/api\/control-instances\/([^/]+)\/objects$/)
@@ -339,6 +564,7 @@ export const handleControlInstanceApi = async (
   try {
     return await handleControlInstanceApiInner(req, url, config)
   } catch (err) {
+    if (err instanceof RequestBodyTooLargeError) return apiError(413, 'request_too_large', err.message)
     if (err instanceof SyntaxError) return apiError(400, 'invalid_json', err.message)
     if (err instanceof z.ZodError) return apiError(400, 'invalid_request', err.message)
     throw err
